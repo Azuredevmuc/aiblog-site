@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { visibleArticles } from '../../lib/site';
+const articles = await visibleArticles();
+---
+<Base title="Artikel"><section class="page-intro wrap"><p class="eyebrow">Gedanken & Praxis</p><h1>Perspektiven mit<br /><em>etwas zum Mitnehmen.</em></h1><p>Einordnungen, praktische Fragen und technische Tiefe. Für die Entscheidungen und die Arbeit hinter einer wirksamen AI-Einführung.</p></section><section class="wrap article-list section">{articles.length ? articles.map(article => <ArticleCard article={article} />) : <div class="empty-state"><h2>Die ersten Beiträge entstehen.</h2><p>Freigegebene Artikel erscheinen hier und im RSS-Feed.</p></div>}</section></Base>

@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, cp, symlink, writeFile, readFile, readdir, rm } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const scratchRoot = path.join(root, '.tmp-site-check');
+async function filesUnder(directory) {
+ const result=[];
+ for(const entry of (await readdir(directory,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
+  const current=path.join(directory,entry.name);
+  if(entry.isDirectory()) result.push(...await filesUnder(current)); else result.push(current);
+ }
+ return result;
+}
+async function digest(directory){
+ const hash=createHash('sha256');
+ for(const file of await filesUnder(directory)){hash.update(path.relative(directory,file).split(path.sep).join('/'));hash.update(await readFile(file));}
+ return hash.digest('hex');
+}
+test('published output is useful as a source, draft-free and reproducible',{timeout:120_000},async()=>{
+ await mkdir(scratchRoot,{recursive:true});
+ const sandbox=await mkdtemp(path.join(scratchRoot,'build-'));
+ try{
+  for(const item of ['src','public','astro.config.mjs','tsconfig.json','package.json']) await cp(path.join(root,item),path.join(sandbox,item),{recursive:true});
+  await symlink(path.join(root,'node_modules'),path.join(sandbox,'node_modules'),process.platform==='win32'?'junction':'dir');
+  await writeFile(path.join(sandbox,'src/content/articles/site-verification-fixture.md'),`---
+title: "Veröffentlichte Testperspektive"
+description: "Eine isolierte Testquelle für Metadaten und Quellenzugang."
+author: "Ralf Richter"
+publishedAt: "2026-12-01T10:00:00+01:00"
+updatedAt: "2026-12-02T10:00:00+01:00"
+topics: ["Azure", "DevOps"]
+audience: "Architekturverantwortliche"
+takeaway: "Eine überprüfbare Entscheidung aus der Quelle ableiten."
+status: published
+---
+
+## Konkreter Schritt
+
+Sichtbarer Artikelvolltext als Testquelle.
+
+## Quellen
+
+[Primärquelle](https://learn.microsoft.com/azure/)
+`,'utf8');
+  await writeFile(path.join(sandbox,'src/content/articles/site-private-fixture.md'),`---
+title: "PRIVATE_DRAFT_DO_NOT_PUBLISH"
+description: "PRIVATE_DRAFT_DO_NOT_PUBLISH"
+author: "Ralf Richter"
+publishedAt: "2026-12-01T10:00:00+01:00"
+topics: ["Strategie"]
+audience: "Test"
+takeaway: "PRIVATE_DRAFT_DO_NOT_PUBLISH"
+status: draft
+---
+
+PRIVATE_DRAFT_DO_NOT_PUBLISH
+`,'utf8');
+  const pkg=JSON.parse(await readFile(path.join(root,'node_modules/astro/package.json'),'utf8'));
+  const cli=path.resolve(root,'node_modules/astro',typeof pkg.bin==='string'?pkg.bin:pkg.bin.astro);
+  const build=()=>{
+   const result=spawnSync(process.execPath,[cli,'build'],{cwd:sandbox,encoding:'utf8',timeout:60_000,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',PREVIEW_DRAFTS:'true',PUBLIC_SITE_URL:'https://example.test',PUBLIC_BASE_PATH:'/aiblog'}});
+   assert.equal(result.status,0,`Build failed: ${result.stdout}\n${result.stderr}`);
+  };
+  build();
+  const dist=path.join(sandbox,'dist');
+  const page=await readFile(path.join(dist,'artikel/site-verification-fixture/index.html'),'utf8');
+  assert.match(page,/Sichtbarer Artikelvolltext als Testquelle/);
+  assert.match(page,/id="konkreter-schritt"/);
+  assert.match(page,/<html lang="de"/);
+  assert.match(page,/rel="canonical" href="https:\/\/example\.test\/aiblog\/artikel\/site-verification-fixture\/"/);
+  assert.match(page,/href="https:\/\/learn\.microsoft\.com\/azure\/"/);
+  const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema.author.name,'Ralf Richter');
+  assert.equal(schema.datePublished,'2026-12-01T09:00:00.000Z');
+  assert.equal(schema.dateModified,'2026-12-02T09:00:00.000Z');
+  assert.equal(schema.mainEntityOfPage,'https://example.test/aiblog/artikel/site-verification-fixture/');
+  assert.equal(schema.abstract,'Eine überprüfbare Entscheidung aus der Quelle ableiten.');
+  const markdown=await readFile(path.join(dist,'artikel/site-verification-fixture.md'),'utf8');
+  assert.match(markdown,/Sichtbarer Artikelvolltext als Testquelle/);
+  assert.match(markdown,/Autor: Ralf Richter/);
+  assert.match(markdown,/https:\/\/example\.test\/aiblog\/artikel\/site-verification-fixture\//);
+  const feed=await readFile(path.join(dist,'feed.xml'),'utf8');
+  const sitemap=await readFile(path.join(dist,'sitemap.xml'),'utf8');
+  assert.match(feed,/Veröffentlichte Testperspektive/);
+  assert.match(feed,/<dc:creator>Ralf Richter<\/dc:creator>/);
+  assert.match(sitemap,/2026-12-02T09:00:00.000Z/);
+  for(const file of await filesUnder(dist)) if(/\.(html|xml|md|txt|json|js|css)$/.test(file)) assert.doesNotMatch(await readFile(file,'utf8'),/PRIVATE_DRAFT_DO_NOT_PUBLISH|Redaktioneller Musterentwurf|Offene Frage an Ralf/,`Draft leaked in ${file}`);
+  const before=await digest(dist);
+  build();
+  assert.equal(await digest(dist),before,'Identical builds must produce identical public artifacts');
+ }finally{
+  const resolved=path.resolve(sandbox);
+  assert.ok(resolved.startsWith(path.resolve(scratchRoot)+path.sep),'Cleanup must remain inside test scratch directory');
+  await rm(resolved,{recursive:true,force:true});
+ }
+});

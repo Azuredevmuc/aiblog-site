@@ -1,0 +1,22 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, writeFile, appendFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { makeManifest, validRevision } from './release-lib.mjs';
+
+const args = process.argv.slice(2);
+const index = args.indexOf('--out');
+const out = resolve(index >= 0 ? args[index + 1] : '.release/manifest.json');
+if (process.env.PREVIEW_DRAFTS === 'true') throw new Error('Ein Release darf PREVIEW_DRAFTS nicht aktivieren.');
+const revision = process.env.SOURCE_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+if (!validRevision(revision)) throw new Error('Vollständige Commit-SHA fehlt.');
+const actual = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+if (revision !== actual) throw new Error('Ausgecheckter Commit stimmt nicht mit SOURCE_SHA überein.');
+const trackedChanges = execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8' }).trim();
+if (trackedChanges) throw new Error('Release benötigt eine unveränderte ausgecheckte Fassung.');
+const manifest = await makeManifest(process.cwd(), revision);
+await mkdir(dirname(out), { recursive: true });
+await writeFile(out, JSON.stringify(manifest, null, 2) + '\n');
+const summary = `## Pages-Release-Vorschau\n\nCommit: \`${revision}\`\n\nDigest: \`${manifest.digest}\`\n\n${manifest.articles.length} veröffentlichbare Artikel; ${manifest.files.length} Dateien.\n\nDieser Lauf veröffentlicht nichts. Prüfe das Prüfartefakt und die konkreten Inhalte. Der Publish-Workflow benötigt exakt diese SHA und diesen Digest.\n`;
+if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `digest=${manifest.digest}\nrevision=${revision}\n`);
+console.log(summary);

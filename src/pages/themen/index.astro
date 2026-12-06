@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { visibleArticles, topicGroups } from '../../lib/site';
+const articles = await visibleArticles();
+---
+<Base title="Themen"><header class="page-intro wrap"><p class="eyebrow">Zusammenhänge verstehen</p><h1>Verschiedene Perspektiven.<br /><em>Gemeinsame Wirkung.</em></h1><p>AI im Unternehmen verbindet Entscheidungen, Veränderung und Technik. Hier findest du deinen Einstieg.</p></header><div class="wrap topic-sections">{topicGroups.map(topic => <section id={topic.id} class="topic-detail"><div><span class="category">{topic.label}</span><h2>{topic.name}</h2><p>{topic.text}</p></div><div class="topic-articles">{articles.some(a=>a.data.topics.some(t=>topic.tags.includes(t))) ? articles.filter(a=>a.data.topics.some(t=>topic.tags.includes(t))).map(article => <ArticleCard article={article} />) : <p class="quiet-note">Beiträge zu dieser Perspektive werden vorbereitet.</p>}</div></section>)}</div></Base>

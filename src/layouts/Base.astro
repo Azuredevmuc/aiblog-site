@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { site, href, absolute, isDraftPreview } from '../lib/site';
+interface Props { title?: string; description?: string; article?: boolean; }
+const { title, description = site.description, article = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.title}` : `${site.title} – Ralf Richter`;
+const canonical = new URL(Astro.url.pathname, import.meta.env.SITE).href;
+const path = Astro.url.pathname;
+const nav = [{path: 'artikel/',label:'Artikel'}, {path:'themen/',label:'Themen'}, {path:'ueber/',label:'Über Ralf'}];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="author" content={site.author} />
+  {isDraftPreview && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+  <link rel="alternate" type="application/rss+xml" title={site.title} href={absolute('feed.xml')} />
+  <meta property="og:type" content={article ? 'article' : 'website'} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="de_DE" />
+  <title>{pageTitle}</title>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  {isDraftPreview && <aside class="preview-banner">Private Vorschau · Alle als Entwurf markierten Beiträge sind ungeprüft und nicht veröffentlicht.</aside>}
+  <header class="site-header wrap">
+    <a class="brand" href={href()} aria-label="AI in Wirkung – Startseite"><span class="brand-mark" aria-hidden="true">ai<span>.</span></span><span class="brand-text">AI in Wirkung<span>Ralf Richter</span></span></a>
+    <nav aria-label="Hauptnavigation">{nav.map(item => <a href={href(item.path)} aria-current={path.startsWith(href(item.path)) ? 'page' : undefined}>{item.label}</a>)}</nav>
+    <a class="header-feed" href={href('feed.xml')}>RSS abonnieren <span aria-hidden="true">＋</span></a>
+  </header>
+  <main id="inhalt"><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap footer-top"><div><a class="footer-brand" href={href()}>AI in Wirkung<span>.</span></a><p>Von der ersten Frage bis zur laufenden Lösung.</p></div><div class="footer-links"><a href={href('ueber/')}>Über Ralf</a><a href={href('themen/')}>Themen</a><a href={href('feed.xml')}>RSS-Feed</a></div></div>
+    <div class="wrap footer-bottom"><span>© 2026 Ralf Richter</span><span>Strategie. Veränderung. Technologie.</span></div>
+  </footer>
+</body>
+</html>
