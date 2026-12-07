@@ -26,6 +26,9 @@ test('published output is useful as a source, draft-free and reproducible',{time
  try{
   for(const item of ['src','public','astro.config.mjs','tsconfig.json','package.json']) await cp(path.join(root,item),path.join(sandbox,item),{recursive:true});
   await symlink(path.join(root,'node_modules'),path.join(sandbox,'node_modules'),process.platform==='win32'?'junction':'dir');
+  await mkdir(path.join(sandbox,'public/media'),{recursive:true});
+  const fixtureImage=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==','base64');
+  await writeFile(path.join(sandbox,'public/media/site-verification-fixture.png'),fixtureImage);
   await writeFile(path.join(sandbox,'src/content/articles/site-verification-fixture.md'),`---
 title: "Veröffentlichte Testperspektive"
 description: "Eine isolierte Testquelle für Metadaten und Quellenzugang."
@@ -41,6 +44,10 @@ status: published
 ## Konkreter Schritt
 
 Sichtbarer Artikelvolltext als Testquelle.
+
+![Eine synthetische Grafik](/media/site-verification-fixture.png)
+
+*Eine lesbare synthetische Bildunterschrift.*
 
 ## Quellen
 
@@ -61,14 +68,19 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
 `,'utf8');
   const pkg=JSON.parse(await readFile(path.join(root,'node_modules/astro/package.json'),'utf8'));
   const cli=path.resolve(root,'node_modules/astro',typeof pkg.bin==='string'?pkg.bin:pkg.bin.astro);
-  const build=()=>{
-   const result=spawnSync(process.execPath,[cli,'build'],{cwd:sandbox,encoding:'utf8',timeout:60_000,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',PREVIEW_DRAFTS:'true',PUBLIC_SITE_URL:'https://example.test',PUBLIC_BASE_PATH:'/aiblog'}});
+  const build=(base='/aiblog')=>{
+   const result=spawnSync(process.execPath,[cli,'build'],{cwd:sandbox,encoding:'utf8',timeout:60_000,env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1',PREVIEW_DRAFTS:'true',PUBLIC_SITE_URL:'https://example.test',PUBLIC_BASE_PATH:base}});
    assert.equal(result.status,0,`Build failed: ${result.stdout}\n${result.stderr}`);
+   assert.doesNotMatch(result.stdout+'\n'+result.stderr,/\[(?:WARN|warn)\]|DeprecationWarning/,'Build warnings must be investigated');
   };
   build();
   const dist=path.join(sandbox,'dist');
   const page=await readFile(path.join(dist,'artikel/site-verification-fixture/index.html'),'utf8');
   assert.match(page,/Sichtbarer Artikelvolltext als Testquelle/);
+  assert.match(page,/src="\/aiblog\/media\/site-verification-fixture\.png"/);
+  assert.match(page,/alt="Eine synthetische Grafik"/);
+  assert.match(page,/Eine lesbare synthetische Bildunterschrift/);
+  assert.deepEqual(await readFile(path.join(dist,'media/site-verification-fixture.png')),fixtureImage);
   assert.match(page,/id="konkreter-schritt"/);
   assert.match(page,/<html lang="de"/);
   assert.match(page,/rel="canonical" href="https:\/\/example\.test\/aiblog\/artikel\/site-verification-fixture\/"/);
@@ -82,6 +94,7 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   const markdown=await readFile(path.join(dist,'artikel/site-verification-fixture.md'),'utf8');
   assert.match(markdown,/Sichtbarer Artikelvolltext als Testquelle/);
   assert.match(markdown,/Autor: Ralf Richter/);
+  assert.match(markdown,/!\[Eine synthetische Grafik\]\(https:\/\/example\.test\/aiblog\/media\/site-verification-fixture\.png\)/);
   assert.match(markdown,/https:\/\/example\.test\/aiblog\/artikel\/site-verification-fixture\//);
   const feed=await readFile(path.join(dist,'feed.xml'),'utf8');
   const sitemap=await readFile(path.join(dist,'sitemap.xml'),'utf8');
@@ -92,6 +105,11 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   const before=await digest(dist);
   build();
   assert.equal(await digest(dist),before,'Identical builds must produce identical public artifacts');
+  build('/');
+  const rootPage=await readFile(path.join(dist,'artikel/site-verification-fixture/index.html'),'utf8');
+  assert.match(rootPage,/src="\/media\/site-verification-fixture\.png"/);
+  assert.doesNotMatch(rootPage,/src="\/aiblog\/media/);
+  assert.match(await readFile(path.join(dist,'artikel/site-verification-fixture.md'),'utf8'),/!\[Eine synthetische Grafik\]\(https:\/\/example\.test\/media\/site-verification-fixture\.png\)/);
  }finally{
   const resolved=path.resolve(sandbox);
   assert.ok(resolved.startsWith(path.resolve(scratchRoot)+path.sep),'Cleanup must remain inside test scratch directory');
