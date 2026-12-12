@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "releases": [
+    {
+      "id": "1759df16c42d6f10669c3370188bc417c5f35e4d:6eadfa0105a937a17536d03a0288fb93525e8d81db141ac64f2b3c4359a2f7e6",
+      "revision": "1759df16c42d6f10669c3370188bc417c5f35e4d",
+      "digest": "6eadfa0105a937a17536d03a0288fb93525e8d81db141ac64f2b3c4359a2f7e6",
+      "actor": "Azuredevmuc",
+      "articles": [],
+      "newIds": [],
+      "day": "2026-12-13",
+      "reservedDays": [
+        "2026-12-13",
+        "2026-12-14"
+      ],
+      "status": "reserved",
+      "reservedAt": "2026-12-12T23:30:22.430Z"
+    }
+  ]
+}
