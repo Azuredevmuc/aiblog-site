@@ -32,10 +32,12 @@ const nav = [{path: 'artikel/',label:'Artikel'}, {path:'themen/',label:'Themen'}
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt</a>
   {isDraftPreview && <aside class="preview-banner">Private Vorschau · Alle als Entwurf markierten Beiträge sind ungeprüft und nicht veröffentlicht.</aside>}
-  <header class="site-header wrap">
+  <header class="site-bar">
+    <div class="site-header wrap">
     <a class="brand" href={href()} aria-label="AI in Wirkung – Startseite"><span class="brand-mark" aria-hidden="true">ai<span>.</span></span><span class="brand-text">AI in Wirkung<span>Ralf Richter</span></span></a>
     <nav aria-label="Hauptnavigation">{nav.map(item => <a href={href(item.path)} aria-current={path.startsWith(href(item.path)) ? 'page' : undefined}>{item.label}</a>)}</nav>
     <a class="header-feed" href={href('feed.xml')}>RSS abonnieren <span aria-hidden="true">＋</span></a>
+  </div>
   </header>
   <main id="inhalt"><slot /></main>
   <footer class="site-footer">
