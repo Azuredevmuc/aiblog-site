@@ -16,7 +16,9 @@ const nav = [{path: 'artikel/',label:'Artikel'}, {path:'themen/',label:'Themen'}
   <meta name="description" content={description} />
   <meta name="author" content={site.author} />
   {isDraftPreview && <meta name="robots" content="noindex, nofollow" />}
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1a25" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
   <link rel="alternate" type="application/rss+xml" title={site.title} href={absolute('feed.xml')} />
