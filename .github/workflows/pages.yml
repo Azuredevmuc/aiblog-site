@@ -74,6 +74,13 @@ jobs:
         if: steps.reservation.outputs.already_published != 'true'
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        # Dokumentierte Ausnahme: --throw-deprecation gilt für unseren eigenen Code. Diese
+        # fremde Aktion lädt intern das veraltete Modul `punycode` (DEP0040) und bricht
+        # damit ab. Ursache ist im Upstream und von uns nicht behebbar. Nur dieser Schritt
+        # läuft ohne die Option; alle Schritte mit eigenem Code behalten sie. Erneut prüfen
+        # bei jedem Update von actions/deploy-pages.
+        env:
+          NODE_OPTIONS: ''
         with:
           timeout: '600000'
       - name: Confirm successful release in public metadata ledger
