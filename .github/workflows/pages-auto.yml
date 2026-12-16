@@ -1,0 +1,74 @@
+name: Publish approved articles automatically
+run-name: Automatic publication of ${{ github.sha }}
+# Löst nur aus, wenn ein Push auf main ausschließlich freigegebene Artikel- und Medienpfade ändert.
+# Die Autorenfreigabe der genauen Fassung liegt vorgelagert im Newsroom; dieser Ablauf schreibt keinen Inhalt.
+# Notaus: Variable ENABLE_AUTO_PUBLISH auf etwas anderes als true setzen.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/**'
+      - 'public/media/**'
+permissions:
+  contents: read
+env:
+  NODE_OPTIONS: --throw-deprecation
+concurrency:
+  group: aiblog-pages-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: vars.ENABLE_AUTO_PUBLISH == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PREVIEW_DRAFTS: 'false'
+      PUBLIC_SITE_URL: https://azuredevmuc.github.io
+      PUBLIC_BASE_PATH: /aiblog-site
+      BEFORE_SHA: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Nur freigegebene Pfade geändert
+        run: |
+          set -euo pipefail
+          [[ "$BEFORE_SHA" =~ ^[a-f0-9]{40}$ && ! "$BEFORE_SHA" =~ ^0+$ ]] || { echo "::error::Kein gültiger Vorgänger-Commit."; exit 1; }
+          git merge-base --is-ancestor "$BEFORE_SHA" HEAD
+          files="$(git diff --name-only "$BEFORE_SHA" HEAD)"
+          [[ -n "$files" ]] || { echo "::error::Keine Änderung."; exit 1; }
+          while IFS= read -r file; do
+            [[ "$file" =~ ^src/content/articles/[a-z0-9]+(-[a-z0-9]+)*\.md$ || "$file" =~ ^public/media/[a-z0-9-]+\.(png|webp)$ ]] || { echo "::error::Pfad nicht freigegeben: ${file}"; exit 1; }
+          done <<< "$files"
+          echo "Geprüfte Dateien:"; echo "$files"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.14.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test tests/*.test.mjs
+      - name: Check preconfigured Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: false
+      - name: Upload static output
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        # Dokumentierte Ausnahme wie in pages.yml: die fremde Aktion lädt intern das veraltete Modul punycode (DEP0040).
+        env:
+          NODE_OPTIONS: ''
+        with:
+          timeout: '600000'
