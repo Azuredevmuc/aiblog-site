@@ -17,7 +17,7 @@ Die Website ist statisches HTML mit strukturierten Metadaten, RSS, Sitemap und M
 
 ## Veröffentlichung
 
-Ein Push führt nur die CI aus. Pages wird ausschließlich über den manuellen Workflow mit konkreter Commit-SHA und Build-Digest veröffentlicht. Dazu muss ENABLE_PUBLISH bewusst aktiviert sein. Der Vorbereitungsworkflow erzeugt das prüfbare Manifest.
+Ein Push führt nur die CI aus; einzige Ausnahme ist `pages-auto.yml` (Artikel und Medien, nur mit Variable ENABLE_AUTO_PUBLISH=true, Notaus: Variable entfernen). Pages wird ausschließlich über den manuellen Workflow mit konkreter Commit-SHA und Build-Digest veröffentlicht. Dazu muss ENABLE_PUBLISH bewusst aktiviert sein. Der Vorbereitungsworkflow erzeugt das prüfbare Manifest.
 
 Die Freigabe gilt für den gesamten Build einschließlich Medien. Änderungen benötigen einen neuen Digest und eine neue Freigabe. Artikelentwürfe und interne Redaktionsdaten gehören nicht in dieses Repository, auch nicht in die Git-Historie.
 
