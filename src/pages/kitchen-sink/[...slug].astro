@@ -1,0 +1,7 @@
+---
+// Referenzseite für alle Markdown-Elemente (Style Guide, Abschnitt 58). Wird nur mit KITCHEN_SINK=true gebaut, nie in der Veröffentlichung.
+import Base from '../../layouts/Base.astro';
+import { Content } from '../../kitchen-sink/index.md';
+export function getStaticPaths() { return process.env.KITCHEN_SINK === 'true' ? [{ params: { slug: undefined } }] : []; }
+---
+<Base title="Kitchen sink" description="Reference page for every supported Markdown element." noindex><header class="page-intro wrap"><p class="eyebrow">[internal]</p><h1>Kitchen sink</h1><p>Every supported Markdown element and component, in both themes.</p></header><div class="wrap about-grid"><article class="prose" lang="en"><Content /></article></div></Base>

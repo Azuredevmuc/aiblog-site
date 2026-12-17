@@ -1,0 +1,5 @@
+---
+import { href } from '../lib/site';
+const { label = 'somewhat[else] – home', class: className = '' } = Astro.props;
+---
+<a class:list={['wordmark', className]} href={href()} aria-label={label}>somewhat<span>[else]</span></a>

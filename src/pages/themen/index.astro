@@ -1,7 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import { visibleArticles, topicGroups } from '../../lib/site';
-const articles = await visibleArticles();
+import ArticleRow from '../../components/ArticleRow.astro';
+import { visibleArticles, topicsOf, href } from '../../lib/site';
+const topics = topicsOf(await visibleArticles());
 ---
-<Base title="Themen"><header class="page-intro wrap"><p class="eyebrow">Zusammenhänge verstehen</p><h1>Verschiedene Perspektiven.<br /><em>Gemeinsame Wirkung.</em></h1><p>AI im Unternehmen verbindet Entscheidungen, Veränderung und Technik. Hier findest du deinen Einstieg.</p></header><div class="wrap topic-sections">{topicGroups.map(topic => <section id={topic.id} class="topic-detail"><div><span class="category">{topic.label}</span><h2>{topic.name}</h2><p>{topic.text}</p></div><div class="topic-articles">{articles.some(a=>a.data.topics.some(t=>topic.tags.includes(t))) ? articles.filter(a=>a.data.topics.some(t=>topic.tags.includes(t))).map(article => <ArticleCard article={article} />) : <p class="quiet-note">Beiträge zu dieser Perspektive werden vorbereitet.</p>}</div></section>)}</div></Base>
+<Base title="Topics" description="Browse articles by topic.">
+  <header class="page-intro wrap"><p class="eyebrow">[explore]</p><h1>Topics</h1><p>Topics connect content across formats. Choose one to see what has been written about it.</p></header>
+  <div class="wrap">
+    {topics.length > 0 ? <>
+      <ul class="topic-cloud" aria-label="All topics">{topics.map(topic => <li><a href={`#${topic.slug}`}>[{topic.name}]<span class="count">{topic.articles.length}</span></a></li>)}</ul>
+      {topics.map(topic => <section id={topic.slug} class="topic-detail" aria-labelledby={`${topic.slug}-title`}><h2 id={`${topic.slug}-title`}>[{topic.name}]</h2><div class="article-list">{topic.articles.map(article => <ArticleRow article={article} />)}</div></section>)}
+    </> : <div class="empty-state"><h2>No topics yet.</h2><p>Topics appear with the first articles.</p><a href={href('artikel/')}>Go to articles</a></div>}
+  </div>
+</Base>

@@ -1,0 +1,48 @@
+/* Design-Tokens aus dem Style Guide (Abschnitte 6 bis 11). Komponenten nutzen nur diese Token, nie feste Farbwerte.
+   Dark Mode ist die Hauptmarke, folgt aber beim ersten Besuch der Systemeinstellung. Die Dark-Werte stehen zweimal
+   (System und ausdrücklich gewählt); tests/design.test.mjs prüft, dass beide Blöcke gleich sind und alle Paare den Kontrast einhalten. */
+:root {
+  --font-heading: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2rem;
+  --space-2xl: 3rem; --space-3xl: 4rem; --space-4xl: 6rem; --space-5xl: 8rem;
+  --radius-button: 4px; --radius-card: 6px; --radius-code: 6px; --radius-image: 4px; --radius-inline: 3px;
+  --motion-fast: 120ms; --motion-standard: 180ms; --motion-moderate: 240ms; --motion-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --measure: 46.5rem;
+  --wrap: 72rem;
+  --forest: #233d35; --paper: #f4f1ea; --copper: #b96742; --ink: #222222;
+}
+:root, :root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f1ea; --surface: #ffffff; --surface-subtle: #e9e7df;
+  --text: #222222; --text-secondary: #626862;
+  --accent-decorative: #b96742; --accent: #984c2e; --accent-hover: #7f3d23; --accent-visited: #6b4c7a;
+  --accent-contrast: #ffffff;
+  --border: #dad8cf; --code-bg: #e9e7df;
+  --info: #315f87; --success: #356b49; --warning: #805b17; --error: #a13e3e;
+  --selection: #e8c9b8; --overlay: rgba(34, 34, 34, 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #17241f; --surface: #20312a; --surface-subtle: #1b2a23;
+    --text: #f4f1ea; --text-secondary: #a4b3a9;
+    --accent-decorative: #d9906d; --accent: #d9906d; --accent-hover: #e8aa8c; --accent-visited: #bfa3cc;
+    --accent-contrast: #17241f;
+    --border: #34473d; --code-bg: #101b16;
+    --info: #91b9da; --success: #92c5a3; --warning: #e5c078; --error: #e39a96;
+    --selection: #5a4032; --overlay: rgba(0, 0, 0, 0.6);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #17241f; --surface: #20312a; --surface-subtle: #1b2a23;
+  --text: #f4f1ea; --text-secondary: #a4b3a9;
+  --accent-decorative: #d9906d; --accent: #d9906d; --accent-hover: #e8aa8c; --accent-visited: #bfa3cc;
+  --accent-contrast: #17241f;
+  --border: #34473d; --code-bg: #101b16;
+  --info: #91b9da; --success: #92c5a3; --warning: #e5c078; --error: #e39a96;
+  --selection: #5a4032; --overlay: rgba(0, 0, 0, 0.6);
+}

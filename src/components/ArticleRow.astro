@@ -1,0 +1,13 @@
+---
+import { href, date, readingMinutes, readingLabel, topicSlug } from '../lib/site';
+const { article } = Astro.props;
+const d = article.data;
+const url = href(`artikel/${article.id}/`);
+---
+<article class="article-row" lang={d.lang}>
+  <div class="labels">{d.topics.map((topic: string) => <a class="label" href={href(`themen/#${topicSlug(topic)}`)}>{topic.toLowerCase()}</a>)}</div>
+  {d.status === 'draft' && <p class="meta">Draft · not approved</p>}
+  <h3><a href={url}>{d.title}</a></h3>
+  <p>{d.description}</p>
+  <p class="meta"><time datetime={d.publishedAt.toISOString()}>{date(d.publishedAt, d.lang)}</time><span>{readingLabel(readingMinutes(article.body), d.lang)}</span></p>
+</article>

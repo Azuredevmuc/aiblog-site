@@ -82,7 +82,9 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   assert.match(page,/Eine lesbare synthetische Bildunterschrift/);
   assert.deepEqual(await readFile(path.join(dist,'media/site-verification-fixture.png')),fixtureImage);
   assert.match(page,/id="konkreter-schritt"/);
-  assert.match(page,/<html lang="de"/);
+  assert.match(page,/<html lang="en"/);
+  assert.match(page,/<article class="prose"[^>]*lang="de"/);
+  assert.match(page,/<header class="article-header"[^>]*lang="de"/);
   assert.match(page,/rel="canonical" href="https:\/\/example\.test\/aiblog\/artikel\/site-verification-fixture\/"/);
   assert.match(page,/href="https:\/\/learn\.microsoft\.com\/azure\/"/);
   const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

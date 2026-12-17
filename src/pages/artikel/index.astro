@@ -1,7 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
-import { visibleArticles } from '../../lib/site';
+import ArticleRow from '../../components/ArticleRow.astro';
+import { visibleArticles, href } from '../../lib/site';
 const articles = await visibleArticles();
 ---
-<Base title="Artikel"><section class="page-intro wrap"><p class="eyebrow">Gedanken & Praxis</p><h1>Perspektiven mit<br /><em>etwas zum Mitnehmen.</em></h1><p>Einordnungen, praktische Fragen und technische Tiefe. Für die Entscheidungen und die Arbeit hinter einer wirksamen AI-Einführung.</p></section><section class="wrap article-list section">{articles.length ? articles.map(article => <ArticleCard article={article} />) : <div class="empty-state"><h2>Die ersten Beiträge entstehen.</h2><p>Freigegebene Artikel erscheinen hier und im RSS-Feed.</p></div>}</section></Base>
+<Base title="Articles" description="Articles and technical insights on Azure, AI and software architecture.">
+  <header class="page-intro wrap"><p class="eyebrow">[read]</p><h1>Articles</h1><p>Technical articles and insights. Newest first.</p></header>
+  <section class="wrap section" aria-label="All articles">
+    {articles.length > 0
+      ? <div class="article-list">{articles.map(article => <ArticleRow article={article} />)}</div>
+      : <div class="empty-state"><h2>No articles yet.</h2><p>Approved articles appear here and in the RSS feed.</p><a href={href('feed.xml')}>Open the RSS feed</a></div>}
+  </section>
+</Base>
