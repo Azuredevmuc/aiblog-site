@@ -69,10 +69,10 @@ a.label:hover { color: var(--accent); }
 .page-intro h1 { font-size: clamp(2.125rem, 5vw, 2.75rem); max-width: 18ch; }
 .page-intro h1 em, .hero h1 em { font-style: italic; color: var(--accent); }
 .page-intro p:not(.eyebrow) { max-width: 40rem; color: var(--text-secondary); margin-top: var(--space-lg); }
-.hero { padding-block: var(--space-4xl) var(--space-3xl); }
+.hero { padding-block: var(--space-3xl) var(--space-2xl); }
 .hero h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); max-width: 16ch; letter-spacing: -0.01em; }
 .hero .lede { max-width: 38rem; margin-top: var(--space-lg); font-size: 1.125rem; color: var(--text-secondary); }
-.section { padding-block: var(--space-3xl); }
+.section { padding-block: var(--space-2xl); }
 .section + .section { border-top: 1px solid var(--border); }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-xl); }
 .section-heading h2 { font-size: clamp(1.625rem, 3.5vw, 2rem); }
@@ -257,3 +257,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .player.is-active .player-fallback { margin-top: var(--space-md); }
 .subscribe { list-style: none; padding: 0; margin-top: 0; display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-bottom: var(--space-xl); }
 .subscribe li { border: 0 !important; padding: 0; }
+
+/* Startseite: Hero mit Porträt */
+.hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.hero-split .lede + .lede { margin-top: var(--space-md); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-xl) 0 0; }
+.hero-card { margin: 0; width: min(100%, 16rem); padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.hero-card > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-image); background: var(--surface-subtle); }
+.hero-card figcaption { display: grid; gap: var(--space-sm); margin-top: var(--space-md); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-secondary); }
+.hero-card figcaption a { display: block; border-radius: var(--radius-image); }
+.hero-card .mvp-badge { display: block; width: 100%; max-width: 12rem; height: auto; border-radius: var(--radius-image); }
+@media (min-width: 64rem) {
+  .hero-split { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-3xl); }
+  .hero-card { width: 20rem; justify-self: end; }
+}
