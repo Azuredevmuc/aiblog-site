@@ -1,0 +1,9 @@
+---
+// Der Player lädt keine Audio-Datei, bevor die Person „Abspielen“ wählt (kein Autoplay, preload="none").
+// Ohne JavaScript bleibt der Link auf die Audio-Datei.
+const { src, title, sourceUrl } = Astro.props;
+---
+<div class="player" data-player data-src={src} data-title={title}>
+  <button type="button" class="player-start" hidden>Folge abspielen</button>
+  <p class="player-fallback meta"><a href={src}>Audio-Datei öffnen</a>{sourceUrl && <a href={sourceUrl}>Folge bei Buzzsprout</a>}</p>
+</div>

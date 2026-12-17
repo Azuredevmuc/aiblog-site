@@ -1,0 +1,48 @@
+name: Synchronise podcast episodes
+run-name: Podcast feed synchronisation
+# Holt täglich den öffentlichen Buzzsprout-Feed und schlägt Änderungen als Pull Request vor.
+# Es wird nichts veröffentlicht: Erst der Merge und der manuelle Release (Prepare/Publish Pages release) bringen neue Folgen live.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: podcast-sync
+  cancel-in-progress: false
+env:
+  BRANCH: automation/podcast-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, node24
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0, node24
+        with:
+          node-version-file: .node-version
+      - name: Fetch feed
+        run: node scripts/podcast-sync.mjs
+      - name: Only the snapshot may change
+        run: |
+          changed="$(git status --porcelain | sed 's/^...//')"
+          if [ -z "$changed" ]; then echo "Keine Änderung."; exit 0; fi
+          if [ "$changed" != "src/data/podcast.json" ]; then echo "Unerwartete Änderungen:"; echo "$changed"; exit 1; fi
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/podcast.json
+          git commit -m "Podcast: Folgen aus dem Feed übernommen"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "Podcast: neue Folgen aus dem Feed" --body "Automatische Übernahme des öffentlichen Buzzsprout-Feeds (nur src/data/podcast.json). Nach dem Merge erscheinen die Folgen mit dem nächsten manuellen Release."
+          fi

@@ -27,6 +27,9 @@ test('published output is useful as a source, draft-free and reproducible',{time
   for(const item of ['src','public','astro.config.mjs','tsconfig.json','package.json']) await cp(path.join(root,item),path.join(sandbox,item),{recursive:true});
   await symlink(path.join(root,'node_modules'),path.join(sandbox,'node_modules'),process.platform==='win32'?'junction':'dir');
   await mkdir(path.join(sandbox,'public/media'),{recursive:true});
+  const podcastSnapshot=(await import('../src/lib/podcast-feed.mjs')).mergeSnapshot(null,(await import('../src/lib/podcast-feed.mjs')).parseFeed(await readFile(path.join(root,'tests/fixtures/podcast-feed.xml'),'utf8')),'2026-12-17T00:00:00.000Z');
+  await writeFile(path.join(sandbox,'src/data/podcast.json'),JSON.stringify(podcastSnapshot));
+
   const fixtureImage=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==','base64');
   await writeFile(path.join(sandbox,'public/media/site-verification-fixture.png'),fixtureImage);
   await writeFile(path.join(sandbox,'src/content/articles/site-verification-fixture.md'),`---
@@ -98,6 +101,12 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   assert.match(markdown,/Autor: Ralf Richter/);
   assert.match(markdown,/!\[Eine synthetische Grafik\]\(https:\/\/example\.test\/aiblog\/media\/site-verification-fixture\.png\)/);
   assert.match(markdown,/https:\/\/example\.test\/aiblog\/artikel\/site-verification-fixture\//);
+  const podcastPage=await readFile(path.join(dist,'podcast/vibe-coding-im-realitatscheck-was-kosten-ai-agents-wirklich/index.html'),'utf8');
+  assert.match(podcastPage,/data-src="https:\/\/www\.buzzsprout\.com\/2327274\/episodes\/12345-vibe-coding\.mp3"/);
+  assert.doesNotMatch(podcastPage,/<audio|<script[^>]*>[^<]*alert\(1\)|<iframe/i,'Kein Audio-Element und kein Fremdcode vor der Aktivierung');
+  assert.match(podcastPage,/"@type":"PodcastEpisode"/);
+  assert.match(await readFile(path.join(dist,'podcast/index.html'),'utf8'),/Vibe Coding im Realitätscheck/);
+  assert.match(await readFile(path.join(dist,'sitemap.xml'),'utf8'),/podcast\/vibe-coding/);
   const feed=await readFile(path.join(dist,'feed.xml'),'utf8');
   const sitemap=await readFile(path.join(dist,'sitemap.xml'),'utf8');
   assert.match(feed,/Veröffentlichte Testperspektive/);

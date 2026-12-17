@@ -242,3 +242,18 @@ tbody tr:last-child td { border-bottom: 0; }
 .prose .link-list { list-style: none; margin: 0 0 var(--space-lg); padding: 0; }
 .link-list li { padding-block: var(--space-sm); border-top: 1px solid var(--border); }
 .link-list li:last-child { border-bottom: 1px solid var(--border); }
+
+/* Podcast */
+.player { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); padding: var(--space-lg); margin-block: var(--space-xl); }
+.player-start, .player-play, .player-skip { font: inherit; cursor: pointer; border-radius: var(--radius-button); padding: 0.5rem 1rem; min-height: 2.75rem; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text); }
+.player-start, .player-play { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); font-weight: 500; }
+.player-controls { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.player-speed { margin-left: auto; font-size: 0.875rem; color: var(--text-secondary); }
+.player-speed select { font: inherit; color: var(--text); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-button); padding: 0.35rem 0.5rem; min-height: 2.75rem; }
+.player-row { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); }
+.player-seek { flex: 1; min-width: 0; accent-color: var(--accent); min-height: 2.75rem; }
+.player-time, .player-status { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-secondary); white-space: nowrap; }
+.player-status { margin: var(--space-sm) 0 0; white-space: normal; }
+.player.is-active .player-fallback { margin-top: var(--space-md); }
+.subscribe { list-style: none; padding: 0; margin-top: 0; display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.subscribe li { border: 0 !important; padding: 0; }
