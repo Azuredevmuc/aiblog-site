@@ -1,32 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleRow from '../components/ArticleRow.astro';
+import EpisodeRow from '../components/EpisodeRow.astro';
 import { href, site, visibleArticles, topicsOf } from '../lib/site';
+import { podcast } from '../lib/podcast';
 const articles = await visibleArticles();
 const topics = topicsOf(articles);
+const episodes = podcast.episodes.slice(0, 3);
+const mvpProfile = 'https://mvp.microsoft.com/de-DE/MVP/profile/90af9d6f-ef18-eb11-a813-000d3a8dfe0d';
 ---
 <Base>
-  <section class="hero wrap">
-    <p class="eyebrow">[e] unabhängige Notizen</p>
-    <h1>A slightly <em>different</em> perspective.</h1>
-    <p class="lede">Technologie, Azure, künstliche Intelligenz, Softwarearchitektur und Ideen – aus einem etwas anderen Blickwinkel. Von einem Autor geschrieben, einfach und gut lesbar.</p>
-    <p><a class="button" href={href('artikel/')}>Artikel lesen</a></p>
+  <section class="hero hero-split wrap">
+    <div class="hero-text">
+      <p class="eyebrow">AI in Unternehmen · Strategie · Change · Azure · DevOps</p>
+      <h1>A slightly <em>different</em> perspective.</h1>
+      <p class="lede">Ich bin {site.author}, Microsoft MVP, und unterstütze Unternehmen vom Mittelstand bis zum Enterprise bei der Einführung von AI – vom Gespräch mit dem C-Level bis zur technischen Umsetzung.</p>
+      <p class="lede">Dieser Blog macht Zusammenhänge verständlich und bietet etwas Konkretes zum Mitnehmen.</p>
+      <p class="hero-actions"><a class="button" href={href('artikel/')}>Artikel lesen</a><a class="button button-secondary" href={href('podcast/')}>Podcast hören</a></p>
+    </div>
+    <figure class="hero-card">
+      <img src={href('media/ralf-richter-800.webp')} srcset={`${href('media/ralf-richter-480.webp')} 480w, ${href('media/ralf-richter-800.webp')} 800w`} sizes="(min-width: 64rem) 20rem, min(16rem, 80vw)" width="800" height="1000" alt="Porträt von Ralf Richter: ein Mann mit kurzen grauen Haaren in einem dunkelblauen Hemd mit gemusterten Manschetten, der ein Smartphone in der Hand hält" decoding="async" fetchpriority="high" />
+      <figcaption>
+        <span>{site.author}</span>
+        <a rel="noopener" href={mvpProfile}><img class="mvp-badge" src={href('media/microsoft-mvp-badge.png')} width="752" height="304" alt="Microsoft Most Valuable Professional (MVP)" loading="lazy" decoding="async" /></a>
+      </figcaption>
+    </figure>
   </section>
   <section class="section wrap" aria-labelledby="latest">
     <div class="section-heading"><h2 id="latest">Neueste Artikel</h2>{articles.length > 0 && <a href={href('artikel/')}>Alle Artikel</a>}</div>
     {articles.length > 0
-      ? <div class="article-list">{articles.slice(0, 4).map(article => <ArticleRow article={article} />)}</div>
+      ? <div class="article-list">{articles.slice(0, 3).map(article => <ArticleRow article={article} />)}</div>
       : <div class="empty-state"><h3>Die ersten Artikel sind unterwegs.</h3><p>Freigegebene Artikel erscheinen hier und im RSS-Feed.</p><a href={href('feed.xml')}>RSS-Feed öffnen</a></div>}
   </section>
-  {topics.length > 0 && <section class="section wrap" aria-labelledby="topics">
+  {episodes.length > 0 && <section class="section wrap" aria-labelledby="episodes">
+    <div class="section-heading"><h2 id="episodes">Neueste Podcast-Folgen</h2><a href={href('podcast/')}>Alle Folgen</a></div>
+    <div class="article-list">{episodes.map(episode => <EpisodeRow episode={episode} />)}</div>
+  </section>}
+  {topics.length >= 3 && <section class="section wrap" aria-labelledby="topics">
     <div class="section-heading"><h2 id="topics">Themen</h2><a href={href('themen/')}>Alle Themen</a></div>
     <ul class="topic-cloud">{topics.map(topic => <li><a href={href(`themen/#${topic.slug}`)}>[{topic.name}]<span class="count">{topic.articles.length}</span></a></li>)}</ul>
   </section>}
-  <section class="section wrap" aria-labelledby="author">
-    <div class="section-heading"><h2 id="author">Ein Autor</h2></div>
-    <div class="prose">
-      <p>Ich bin {site.author}. Das hier ist eine unabhängige Publikation, kein Unternehmensblog: eine Person, eine Perspektive, keine anonyme Redaktion.</p>
-      <p><a href={href('ueber/')}>Mehr über mich und diese Publikation</a></p>
-    </div>
-  </section>
 </Base>
