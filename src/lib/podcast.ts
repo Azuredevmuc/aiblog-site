@@ -10,7 +10,7 @@ export const podcast = {
   rss: 'https://feeds.buzzsprout.com/2327274.rss',
   apple: 'https://podcasts.apple.com/podcast/id1740269105',
   site: 'https://www.decodeai.de/',
-  episodes: [...(snapshot.episodes as Episode[])].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+  episodes: (snapshot.episodes as Episode[]).map(e => ({ ...e, summary: e.summary.replace(/^Send us Fan Mail\s*/i, '') })).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
 };
 export const episodeDate = (value: string) => new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' }).format(new Date(value));
 export const durationLabel = (seconds: number) => {

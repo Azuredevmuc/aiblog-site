@@ -1,9 +1,39 @@
 ---
-// Der Player lädt keine Audio-Datei, bevor die Person „Abspielen“ wählt (kein Autoplay, preload="none").
-// Ohne JavaScript bleibt der Link auf die Audio-Datei.
-const { src, title, sourceUrl } = Astro.props;
+// Voller Player für Folgenseiten. Keine Audio-Datei und keine Anfrage an Buzzsprout vor dem ersten Abspielen
+// (kein Autoplay, preload="none"). Ohne JavaScript bleibt der Link auf die Audio-Datei.
+import { episodeDate, durationLabel } from '../lib/podcast';
+const { episode } = Astro.props;
+const number = episode.episode ? String(episode.episode).padStart(3, '0') : '';
+const total = episode.durationSeconds ?? 0;
 ---
-<div class="player" data-player data-src={src} data-title={title}>
-  <button type="button" class="player-start" hidden>Folge abspielen</button>
-  <p class="player-fallback meta"><a href={src}>Audio-Datei öffnen</a>{sourceUrl && <a href={sourceUrl}>Folge bei Buzzsprout</a>}</p>
-</div>
+<section class="player" aria-labelledby="episode-title" data-player data-src={episode.audioUrl} data-title={episode.title} data-duration={total}>
+  <div class="player-top">
+    <div class="player-art" aria-hidden="true"><span>[e]</span></div>
+    <div class="player-info" lang={episode.lang}>
+      <p class="player-label">[ Podcast{number && ` / Episode ${number}`} ]</p>
+      <h1 id="episode-title">{episode.title}</h1>
+      <p class="player-summary">{episode.summary}</p>
+      <p class="player-meta"><time datetime={episode.publishedAt}>{episodeDate(episode.publishedAt)}</time>{total > 0 && <span>{durationLabel(total)}</span>}</p>
+    </div>
+  </div>
+  {episode.audioUrl && (
+    <div class="player-ui" hidden>
+      <input class="player-seek" type="range" min="0" max={total} step="1" value="0" disabled aria-label="Position in der Folge" />
+      <div class="player-times"><span class="player-current">0:00</span><span class="player-total">{total ? '' : '–:––'}</span></div>
+      <div class="player-controls">
+        <button type="button" class="player-speed-button" aria-label="Wiedergabegeschwindigkeit 1,0×. Zum Ändern aktivieren.">1,0×</button>
+        <div class="player-main">
+          <button type="button" class="player-skip" data-skip="-15" aria-label="15 Sekunden zurück" disabled>−15 s</button>
+          <button type="button" class="player-play" aria-label={`Abspielen: ${episode.title}`}>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.5-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="player-skip" data-skip="30" aria-label="30 Sekunden vor" disabled>+30 s</button>
+        </div>
+        <a class="player-notes" href="#show-notes">Show notes ↓</a>
+      </div>
+      <p class="player-status" role="status"></p>
+    </div>
+  )}
+  <p class="player-fallback"><a href={episode.audioUrl}>Audio-Datei öffnen</a>{episode.sourceUrl && <a href={episode.sourceUrl}>Folge bei Buzzsprout</a>}</p>
+</section>
