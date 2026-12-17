@@ -15,7 +15,7 @@ const person = { '@type': 'Person', name: site.author, url: absolute('ueber/') }
 const schema = {
   '@context': 'https://schema.org', '@type': 'Event', name: event.title, startDate: event.start, ...(event.end ? { endDate: event.end } : {}),
   eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: loc?.online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
-  ...(place ? { location: place } : {}), ...(event.summary ? { description: event.summary } : {}), inLanguage: lang, url: event.url,
+  ...(place ? { location: place } : {}), ...(event.summary ? { description: event.summary } : {}), ...(event.organizer && event.role === 'speaker' ? { organizer: { '@type': 'Organization', name: event.organizer.name, ...(event.organizer.url ? { url: event.organizer.url } : {}) } } : {}), inLanguage: lang, url: event.url,
   ...(event.role === 'speaker' ? { performer: person } : { organizer: person }),
   ...(event.registration ? { offers: { '@type': 'Offer', url: event.registration.url, price: event.registration.free ? '0' : undefined, priceCurrency: event.registration.free ? 'EUR' : undefined } } : {}),
 };
@@ -29,14 +29,24 @@ const schema = {
     <p class="meta"><time datetime={event.start}>{eventDate(event)}</time>{time && <span>{time}</span>}{loc && <span>{loc.online ? 'Online' : [loc.name, loc.address, loc.city].filter(Boolean).join(', ')}</span>}{event.language && <span>{event.language === 'en' ? 'Englisch' : 'Deutsch'}</span>}</p>
   </header>
   <div class="wrap section"><div class="prose">
-    {event.summary && <p lang={lang}>{event.summary}</p>}
+    {event.summary && <p class="lede" lang={lang}>{event.summary}</p>}
     {event.note && <p class="meta">{event.note} Stand: {events.updatedAt.split('-').reverse().join('.')}</p>}
+    {event.description && event.description.map(paragraph => <p lang={lang}>{paragraph}</p>)}
     {event.sessions && event.sessions.length > 0 && <>
-      <h2>{event.role === 'speaker' ? 'Meine Session' : 'Agenda'}</h2>
-      <ul class="session-list">{event.sessions.map(s => <li lang={lang}><strong>{s.url ? <a rel="noopener" href={s.url}>{s.title}</a> : s.title}</strong>{s.speakers && s.speakers.length > 0 && <span class="meta"> · {s.speakers.join(', ')}</span>}</li>)}</ul>
+      <h2>{event.role === 'speaker' ? (event.sessions.length > 1 ? 'Meine Sessions' : 'Meine Session') : 'Agenda'}</h2>
+      {event.sessions.map(s => <section class="event-session" lang={s.language ?? lang}>
+        <h3>{s.url ? <a rel="noopener" href={s.url}>{s.title}</a> : s.title}</h3>
+        {(s.kind || (s.speakers && s.speakers.length > 0)) && <p class="meta">{[s.kind, s.speakers && s.speakers.join(', ')].filter(Boolean).join(' · ')}</p>}
+        {s.abstract && s.abstract.map(paragraph => <p>{paragraph}</p>)}
+      </section>)}
     </>}
+    {(loc && (loc.info || loc.url)) && <>
+      <h2>Ort</h2>
+      <p>{[loc.name, loc.address, loc.city].filter(Boolean).join(', ')}{loc.info ? `. ${loc.info}` : ''}{loc.url && <> <a rel="noopener" href={loc.url}>Mehr zum Ort</a></>}</p>
+    </>}
+    {event.organizer && <p>Veranstalter: {event.organizer.url ? <a rel="noopener" href={event.organizer.url}>{event.organizer.name}</a> : event.organizer.name}</p>}
     {event.registration && <p>{event.registration.free ? 'Kostenlos. ' : ''}{event.registration.required ? 'Anmeldung erforderlich: ' : 'Anmeldung: '}<a rel="noopener" href={event.registration.url}>{event.registration.label ?? 'Zur Anmeldung'}</a></p>}
     {(event.slides || event.recording || event.article) && <p>{[event.slides && <a rel="noopener" href={event.slides}>Folien</a>, event.recording && <a rel="noopener" href={event.recording}>Aufzeichnung</a>, event.article && <a rel="noopener" href={event.article}>Artikel zum Thema</a>].filter(Boolean).flatMap((x, i) => i ? [' · ', x] : [x])}</p>}
-    <p><a rel="noopener" href={event.url}>Quelle und aktuelle Angaben beim Veranstalter</a> · <a href={href('termine/')}>Alle Events</a></p>
+    <p>{[...(event.links ?? []).map(l => <a rel="noopener" href={l.url}>{l.label}</a>), <a rel="noopener" href={event.url}>Quelle und aktuelle Angaben beim Veranstalter</a>, <a href={href('termine/')}>Alle Events</a>].flatMap((x, i) => i ? [' · ', x] : [x])}</p>
   </div></div>
 </Base>
