@@ -289,9 +289,9 @@ tbody tr:last-child td { border-bottom: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-xl) 0 0; }
 .hero-card { margin: 0; width: min(100%, 20rem); padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
 .hero-card > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-image); background: var(--surface-subtle); }
-.hero-card figcaption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-secondary); }
-.hero-card figcaption a { display: block; border-radius: var(--radius-image); }
-.hero-card .mvp-badge { display: block; width: 8.5rem; max-width: 100%; height: auto; border-radius: var(--radius-image); }
+.hero-card figcaption { display: grid; gap: var(--space-sm); margin-top: var(--space-md); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-secondary); }
+.hero-card figcaption a { display: block; }
+.hero-card .mvp-badge { display: block; width: 100%; height: auto; }
 @media (min-width: 64rem) {
   .hero-split { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-3xl); }
   .hero-card { width: 20rem; justify-self: end; }
