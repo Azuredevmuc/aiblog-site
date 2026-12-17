@@ -1,9 +1,10 @@
 import snapshot from '../data/events.json';
 import { validateEvents, dayOf, timeOf, isPast } from './events-data.mjs';
-export type EventSession = { title: string; url?: string; start?: string; speakers?: string[] };
+export type EventSession = { title: string; kind?: string; language?: 'de' | 'en'; abstract?: string[]; url?: string; start?: string; speakers?: string[] };
 export type SiteEvent = {
   slug: string; title: string; role: 'speaker' | 'organizer'; series?: string; start: string; end?: string; language?: 'de' | 'en';
-  location?: { name?: string; address?: string; city?: string; country?: string; online?: boolean };
+  location?: { name?: string; address?: string; city?: string; country?: string; online?: boolean; info?: string; url?: string };
+  description?: string[]; organizer?: { name: string; url?: string }; links?: { label: string; url: string }[];
   summary?: string; note?: string; url: string; slides?: string; recording?: string; article?: string;
   registration?: { url: string; required?: boolean; free?: boolean; label?: string };
   sessions?: EventSession[];

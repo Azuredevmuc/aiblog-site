@@ -7,18 +7,55 @@
       "role": "speaker",
       "start": "2027-01-29",
       "end": "2027-01-30",
-      "location": { "name": "Schuppen Eins", "city": "Bremen", "country": "DE" },
+      "location": {
+        "name": "Schuppen Eins",
+        "city": "Bremen",
+        "country": "DE",
+        "info": "Überseestadt, ehemaliges Hafenareal. Laut Veranstalter mit Auto, öffentlichem Nahverkehr oder zu Fuß am Hafenbecken gut erreichbar.",
+        "url": "https://bremen.collabdays.org/p/location"
+      },
       "summary": "Kostenloses Community-Event an zwei Tagen rund um Microsoft 365, Copilot, OpenAI, Power Platform, Dynamics und Azure.",
       "url": "https://bremen.collabdays.org/sp/speaker/7bc388c6-bbe9-406f-a467-ace67baa3bb2",
-      "registration": { "url": "https://bremen.collabdays.org/c/registration", "required": true, "free": true },
+      "registration": {
+        "url": "https://bremen.collabdays.org/c/registration",
+        "required": true,
+        "free": true
+      },
       "sessions": [
         {
           "title": "decode AI LIVE: Hype, Realität oder Revolution? Was in AI gerade wirklich zählt.",
+          "kind": "Breakout",
+          "language": "de",
           "url": "https://bremen.collabdays.org/sp/session/f93f4328-eee3-464a-bf55-5212f4e01fd9",
-          "speakers": ["Ralf Richter"]
+          "speakers": [
+            "Ralf Richter",
+            "Michael Plettner"
+          ],
+          "abstract": [
+            "Eine Live-Folge des Podcasts Decode AI: Michael Plettner und Ralf Richter besprechen die wichtigsten AI-Themen und Tech-Trends, jeweils aus Business- und aus Technikperspektive.",
+            "Es geht darum, was technisch hinter den jüngsten Entwicklungen steckt, wo tatsächlicher wirtschaftlicher Nutzen entsteht und was nur Hype ist.",
+            "Das Format ist ein Live-Gespräch mit Fragen aus dem Publikum, keine Folienkeynote und kein Marketingvortrag."
+          ]
         }
       ],
-      "note": "Der Zeitplan steht noch nicht fest. Uhrzeit und Raum der Session folgen."
+      "note": "Der Zeitplan steht noch nicht fest. Uhrzeit und Raum der Session folgen.",
+      "organizer": {
+        "name": "HEC GmbH",
+        "url": "https://www.hec.de"
+      },
+      "description": [
+        "Auf der Speaker-Liste stehen rund 60 Personen, darunter MVPs, Microsoft-Mitarbeitende und Berater. Veranstaltungsort ist das Schuppen Eins in der Bremer Überseestadt, einem ehemaligen Hafenareal. Die Halle bietet etwa 1.500 m² Ausstellungs- und Konferenzfläche."
+      ],
+      "links": [
+        {
+          "label": "Alle Sessions",
+          "url": "https://bremen.collabdays.org/c/sessions"
+        },
+        {
+          "label": "Speaker",
+          "url": "https://bremen.collabdays.org/c/speakers"
+        }
+      ]
     },
     {
       "slug": "azure-dev-meetup-microsoft-fabric-from-data-to-impact",
@@ -28,13 +65,33 @@
       "start": "2026-12-03T17:30",
       "end": "2026-12-03T20:30",
       "language": "en",
-      "location": { "name": "Microsoft Deutschland GmbH", "address": "Walter-Gropius-Straße 5", "city": "München", "country": "DE" },
+      "location": {
+        "name": "Microsoft Deutschland GmbH",
+        "address": "Walter-Gropius-Straße 5",
+        "city": "München",
+        "country": "DE"
+      },
       "summary": "Abend für Data Professionals und Entwickler rund um Microsoft Fabric, mit Essen und Getränken. Veranstaltungssprache ist Englisch.",
       "url": "https://www.meetup.com/azure-dev-munich/events/317529775/",
-      "registration": { "url": "https://www.eventbrite.de/e/microsoft-fabric-meetup-from-data-to-impact-tickets-2005209826570", "required": true, "free": true, "label": "Anmeldung über Eventbrite" },
+      "registration": {
+        "url": "https://www.eventbrite.de/e/microsoft-fabric-meetup-from-data-to-impact-tickets-2005209826570",
+        "required": true,
+        "free": true,
+        "label": "Anmeldung über Eventbrite"
+      },
       "sessions": [
-        { "title": "Microsoft Fabric for Data-Hungry Software Engineers", "speakers": ["Philipp Bauknecht"] },
-        { "title": "Beyond Copilot: Building an Agent-Ready Data Platform with Microsoft Fabric", "speakers": ["Johannes Schröder"] }
+        {
+          "title": "Microsoft Fabric for Data-Hungry Software Engineers",
+          "speakers": [
+            "Philipp Bauknecht"
+          ]
+        },
+        {
+          "title": "Beyond Copilot: Building an Agent-Ready Data Platform with Microsoft Fabric",
+          "speakers": [
+            "Johannes Schröder"
+          ]
+        }
       ]
     }
   ]

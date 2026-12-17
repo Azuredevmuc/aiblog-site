@@ -40,7 +40,7 @@ Die Videos stammen aus dem öffentlichen Feed des Kanals und liegen als geprüft
 Die Termine stehen in `src/data/events.json` und werden beim Build geprüft (`src/lib/events-data.mjs`, Test `tests/events.test.mjs`). Ein ungültiger Eintrag bricht den Build ab.
 
 Pflicht: `slug`, `title`, `role` (`speaker` oder `organizer`), `start` (`YYYY-MM-DD` oder `YYYY-MM-DDTHH:MM`, Berliner Ortszeit), `url` (https, Quelle).
-Optional: `end` (gleiches Format wie `start`), `series`, `language` (`de`/`en`), `location` (`name`, `address`, `city`, `country` oder `online: true`), `summary`, `note`, `registration` (`url`, `required`, `free`, `label`), `sessions` (`title`, `url`, `start`, `speakers`), `slides`, `recording`, `article`.
+Optional: `description` (Absätze, Klartext), `organizer` (`name`, `url`), `links` (`label`, `url`), `end` (gleiches Format wie `start`), `series`, `language` (`de`/`en`), `location` (`name`, `address`, `city`, `country`, `info`, `url` oder `online: true`), `summary`, `note`, `registration` (`url`, `required`, `free`, `label`), `sessions` (`title`, `kind`, `language`, `abstract` als Absätze, `url`, `start`, `speakers`), `slides`, `recording`, `article`.
 Angaben, die auf der Quellseite fehlen, bleiben leer. Es wird nichts ergänzt, was nicht belegt ist.
 
 Ob ein Termin „kommend“ oder „Archiv“ ist, entscheidet das Datum beim Build. Nach einem Termin wandert er also mit dem nächsten Release ins Archiv.
