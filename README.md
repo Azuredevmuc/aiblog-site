@@ -26,3 +26,7 @@ Ein Push führt nur die CI aus; einzige Ausnahme ist `pages-auto.yml` (Artikel u
 Die Freigabe gilt für den gesamten Build einschließlich Medien. Änderungen benötigen einen neuen Digest und eine neue Freigabe. Artikelentwürfe und interne Redaktionsdaten gehören nicht in dieses Repository, auch nicht in die Git-Historie.
 
 Das Veröffentlichungsprotokoll auf der Branch release-state ist öffentlich. Es enthält ausschließlich öffentliche Commit-/Datei-Prüfsummen, Artikel-IDs, Freigabeactor und Zeitangaben. Private redaktionelle Freigaben, Quellenbewertungen oder Factory-Revisionen gehören dort nicht hinein.
+
+## Podcast (Decode AI)
+
+Die Folgen stammen aus dem öffentlichen Buzzsprout-Feed und liegen als geprüfter Schnappschuss in `src/data/podcast.json`. Der Build ruft den Feed nicht ab und bleibt reproduzierbar. `npm run podcast:sync` aktualisiert den Schnappschuss lokal; der Workflow „Synchronise podcast episodes“ tut das täglich und öffnet einen Pull Request. Nichts wird ohne Merge und manuellen Release veröffentlicht. Audio-Dateien werden nicht kopiert und erst nach Klick auf „Folge abspielen“ geladen.

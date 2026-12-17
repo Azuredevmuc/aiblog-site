@@ -1,0 +1,11 @@
+---
+import { href } from '../lib/site';
+import { episodeDate, durationLabel } from '../lib/podcast';
+const { episode } = Astro.props;
+---
+<article class="article-row" lang={episode.lang}>
+  <div class="labels"><span class="label">podcast{episode.episode ? ` · #${episode.episode}` : ''}</span></div>
+  <h3><a href={href(`podcast/${episode.slug}/`)}>{episode.title}</a></h3>
+  <p>{episode.summary}</p>
+  <p class="meta"><time datetime={episode.publishedAt}>{episodeDate(episode.publishedAt)}</time>{episode.durationSeconds > 0 && <span>{durationLabel(episode.durationSeconds)}</span>}</p>
+</article>

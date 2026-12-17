@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeRow from '../../components/EpisodeRow.astro';
+import { href, absolute } from '../../lib/site';
+import { podcast } from '../../lib/podcast';
+const schema = { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: podcast.title, url: absolute('podcast/'), sameAs: [podcast.site, podcast.buzzsprout], webFeed: podcast.rss, author: podcast.hosts.map(name => ({ '@type': 'Person', name })) };
+---
+<Base title="Podcast" description="Decode AI: der Podcast von Michael Plettner und Ralf Richter über künstliche Intelligenz.">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <header class="page-intro wrap"><p class="eyebrow">[listen]</p><h1>Podcast</h1><p><strong>Decode AI</strong> ist der Podcast von {podcast.hosts.join(' und ')} über künstliche Intelligenz, Werkzeuge und die Praxis in Unternehmen.</p></header>
+  <div class="wrap section">
+    <ul class="link-list subscribe" aria-label="Podcast abonnieren">
+      <li><a rel="noopener" href={podcast.apple}>Apple Podcasts</a></li>
+      <li><a rel="noopener" href={podcast.buzzsprout}>Buzzsprout</a></li>
+      <li><a rel="noopener" href={podcast.rss}>Podcast-RSS</a></li>
+      <li><a rel="noopener" href={podcast.site}>decodeai.de</a></li>
+    </ul>
+    {podcast.episodes.length > 0
+      ? <div class="article-list">{podcast.episodes.map(episode => <EpisodeRow episode={episode} />)}</div>
+      : <div class="empty-state"><h2>Folgen folgen.</h2><p>Die Folgenliste wird aus dem Podcast-Feed übernommen. Bis dahin findest du alle Folgen bei den Anbietern oben.</p><a href={href('')}>Zur Startseite</a></div>}
+  </div>
+</Base>
