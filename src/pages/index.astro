@@ -21,13 +21,13 @@ const mvpProfile = 'https://mvp.microsoft.com/de-DE/MVP/profile/90af9d6f-ef18-eb
       <p class="lede">Dieser Blog macht Zusammenhänge verständlich und bietet etwas Konkretes zum Mitnehmen.</p>
       <p class="hero-actions"><a class="button" href={href('artikel/')}>Artikel lesen</a><a class="button button-secondary" href={href('podcast/')}>Podcast hören</a></p>
     </div>
-    <figure class="hero-card">
-      <img src={href('media/ralf-richter-800.webp')} srcset={`${href('media/ralf-richter-480.webp')} 480w, ${href('media/ralf-richter-800.webp')} 800w`} sizes="(min-width: 64rem) 20rem, min(20rem, 100vw)" width="800" height="1000" alt="Porträt von Ralf Richter: ein Mann mit kurzen grauen Haaren in einem dunkelblauen Hemd mit gemusterten Manschetten, der ein Smartphone in der Hand hält" decoding="async" fetchpriority="high" />
-      <figcaption>
-        <span>{site.author}</span>
-        <a rel="noopener" href={mvpProfile}><img class="mvp-badge" src={href('media/microsoft-mvp-badge.png')} width="752" height="304" alt="Microsoft Most Valuable Professional (MVP)" loading="lazy" decoding="async" /></a>
-      </figcaption>
-    </figure>
+    <div class="hero-side">
+      <figure class="hero-card">
+        <img src={href('media/ralf-richter-800.webp')} srcset={`${href('media/ralf-richter-480.webp')} 480w, ${href('media/ralf-richter-800.webp')} 800w`} sizes="(min-width: 64rem) 20rem, min(20rem, 100vw)" width="800" height="1000" alt="Porträt von Ralf Richter: ein Mann mit kurzen grauen Haaren in einem dunkelblauen Hemd mit gemusterten Manschetten, der ein Smartphone in der Hand hält" decoding="async" fetchpriority="high" />
+        <figcaption>{site.author}</figcaption>
+      </figure>
+      <a class="mvp-link" rel="noopener" href={mvpProfile}><img class="mvp-badge" src={href('media/microsoft-mvp-badge.png')} width="752" height="304" alt="Microsoft Most Valuable Professional (MVP)" loading="lazy" decoding="async" /></a>
+    </div>
   </section>
   <section class="section wrap" aria-labelledby="latest">
     <div class="section-heading"><h2 id="latest">Neueste Artikel</h2>{articles.length > 0 && <a href={href('artikel/')}>Alle Artikel</a>}</div>

@@ -289,12 +289,15 @@ tbody tr:last-child td { border-bottom: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-xl) 0 0; }
 .hero-card { margin: 0; width: min(100%, 20rem); padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
 .hero-card > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-image); background: var(--surface-subtle); }
-.hero-card figcaption { display: grid; gap: var(--space-sm); margin-top: var(--space-md); font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-secondary); }
-.hero-card figcaption a { display: block; }
-.hero-card .mvp-badge { display: block; width: 100%; height: auto; }
+.hero-card figcaption { margin-top: var(--space-md); font-family: var(--font-heading); font-size: 1.375rem; line-height: 1.2; color: var(--text); }
+/* MVP-Logo: unverändert, Seitenverhältnis fest, kleiner als der Name, mindestens 72 px, Freiraum von einem halben Logo-Höhe (Brand Guide) */
+.hero-side { display: grid; gap: var(--space-2xl); justify-items: start; width: min(100%, 20rem); }
+.hero-side .hero-card { width: 100%; }
+.mvp-link { display: block; margin-block: 0 var(--space-lg); }
+.mvp-badge { display: block; width: 8rem; height: auto; }
 @media (min-width: 64rem) {
   .hero-split { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-3xl); }
-  .hero-card { width: 20rem; justify-self: end; }
+  .hero-side { justify-self: end; }
 }
 
 /* Karten (Startseite). Die ganze Karte ist über den Titel-Link klickbar. */
@@ -333,3 +336,4 @@ tbody tr:last-child td { border-bottom: 0; }
 .video-facade:hover::after { background-color: var(--accent-hover); }
 .video-frame { border: 0; }
 .video-note { margin: 0 0 var(--space-xl); max-width: var(--measure); }
+.footer-legal p { margin: 0 0 var(--space-md); max-width: 46rem; font-size: 0.75rem; color: var(--text-secondary); }
