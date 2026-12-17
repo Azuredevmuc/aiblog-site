@@ -29,7 +29,7 @@ const schema = { '@context':'https://schema.org', '@type':'BlogPosting', headlin
   <div class="article-layout">
     {toc.length > 1 && <details class="toc" aria-label="On this page"><summary>On this page</summary><ol>{toc.map(h => <li style={h.depth === 3 ? 'padding-left:1rem' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
     <article class="prose" lang={d.lang}>
-      <aside class="takeaway" aria-label="Takeaway"><p class="eyebrow">[takeaway]</p><p>{d.takeaway}</p><span class="meta for">Audience: {d.audience}</span></aside>
+      <aside class="takeaway" aria-label="Takeaway"><p class="eyebrow">[takeaway]</p><p>{d.takeaway}</p><span class="meta for">{german ? 'Zielgruppe' : 'Audience'}: {d.audience}</span></aside>
       <Content />
     </article>
   </div>

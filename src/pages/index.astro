@@ -7,26 +7,26 @@ const topics = topicsOf(articles);
 ---
 <Base>
   <section class="hero wrap">
-    <p class="eyebrow">[e] independent notes</p>
+    <p class="eyebrow">[e] unabhängige Notizen</p>
     <h1>A slightly <em>different</em> perspective.</h1>
-    <p class="lede">Technology, Azure, artificial intelligence, software architecture and ideas, seen from a slightly different angle. Written by one author, kept simple and readable.</p>
-    <p><a class="button" href={href('artikel/')}>Read the articles</a></p>
+    <p class="lede">Technologie, Azure, künstliche Intelligenz, Softwarearchitektur und Ideen – aus einem etwas anderen Blickwinkel. Von einem Autor geschrieben, einfach und gut lesbar.</p>
+    <p><a class="button" href={href('artikel/')}>Artikel lesen</a></p>
   </section>
   <section class="section wrap" aria-labelledby="latest">
-    <div class="section-heading"><h2 id="latest">Latest articles</h2>{articles.length > 0 && <a href={href('artikel/')}>All articles</a>}</div>
+    <div class="section-heading"><h2 id="latest">Neueste Artikel</h2>{articles.length > 0 && <a href={href('artikel/')}>Alle Artikel</a>}</div>
     {articles.length > 0
       ? <div class="article-list">{articles.slice(0, 4).map(article => <ArticleRow article={article} />)}</div>
-      : <div class="empty-state"><h3>The first articles are on their way.</h3><p>Approved articles appear here and in the RSS feed.</p><a href={href('feed.xml')}>Open the RSS feed</a></div>}
+      : <div class="empty-state"><h3>Die ersten Artikel sind unterwegs.</h3><p>Freigegebene Artikel erscheinen hier und im RSS-Feed.</p><a href={href('feed.xml')}>RSS-Feed öffnen</a></div>}
   </section>
   {topics.length > 0 && <section class="section wrap" aria-labelledby="topics">
-    <div class="section-heading"><h2 id="topics">Topics</h2><a href={href('themen/')}>All topics</a></div>
+    <div class="section-heading"><h2 id="topics">Themen</h2><a href={href('themen/')}>Alle Themen</a></div>
     <ul class="topic-cloud">{topics.map(topic => <li><a href={href(`themen/#${topic.slug}`)}>[{topic.name}]<span class="count">{topic.articles.length}</span></a></li>)}</ul>
   </section>}
   <section class="section wrap" aria-labelledby="author">
-    <div class="section-heading"><h2 id="author">One author</h2></div>
+    <div class="section-heading"><h2 id="author">Ein Autor</h2></div>
     <div class="prose">
-      <p>I am {site.author}. This is an independent publication, not a corporate blog: one person, one perspective, no anonymous editorial team.</p>
-      <p><a href={href('ueber/')}>More about me and this publication</a></p>
+      <p>Ich bin {site.author}. Das hier ist eine unabhängige Publikation, kein Unternehmensblog: eine Person, eine Perspektive, keine anonyme Redaktion.</p>
+      <p><a href={href('ueber/')}>Mehr über mich und diese Publikation</a></p>
     </div>
   </section>
 </Base>
