@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { absolute } from '../../lib/site';
+import { events, yearOf } from '../../lib/events';
+const years = [...new Set(events.past.map(yearOf))];
+const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Events', url: absolute('termine/'), isPartOf: { '@type': 'WebSite', name: 'somewhat[else]', url: absolute('') } };
+---
+<Base title="Events" description="Auftritte und Veranstaltungen von Ralf Richter: Vorträge auf Konferenzen und die Community-Meetups in München.">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <header class="page-intro wrap"><p class="eyebrow">[events]</p><h1>Events</h1><p>Wo ich als Speaker auftrete und welche Community-Treffen ich veranstalte. Die Angaben stammen von den Seiten der Veranstalter und können sich ändern; maßgeblich ist jeweils die verlinkte Quelle.</p></header>
+  <div class="wrap section">
+    <h2>Kommende Termine</h2>
+    {events.upcoming.length > 0
+      ? <div class="event-grid">{events.upcoming.map(event => <EventCard event={event} />)}</div>
+      : <div class="empty-state"><h3>Aktuell ist nichts geplant.</h3><p>Neue Termine erscheinen hier, sobald sie feststehen.</p></div>}
+  </div>
+  {years.map(year => <div class="wrap section" aria-labelledby={`y${year}`}>
+    <h2 id={`y${year}`}>Archiv {year}</h2>
+    <div class="event-grid">{events.past.filter(e => yearOf(e) === year).map(event => <EventCard event={event} />)}</div>
+  </div>)}
+</Base>

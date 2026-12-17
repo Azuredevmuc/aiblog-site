@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { href, absolute, site } from '../../lib/site';
+import { events, eventDate, eventTime, roleLabel } from '../../lib/events';
+import { isPast } from '../../lib/events-data.mjs';
+export function getStaticPaths() { return events.all.map(event => ({ params: { slug: event.slug }, props: { event } })); }
+const { event } = Astro.props;
+const plain = (value: string) => value.replace(/[<>]/g, '');
+const lang = event.language ?? 'de';
+const past = isPast(event, events.today);
+const time = eventTime(event);
+const loc = event.location;
+const place = loc && !loc.online ? { '@type': 'Place', name: loc.name ?? loc.city, address: { '@type': 'PostalAddress', ...(loc.address ? { streetAddress: loc.address } : {}), ...(loc.city ? { addressLocality: loc.city } : {}), ...(loc.country ? { addressCountry: loc.country } : {}) } } : undefined;
+const person = { '@type': 'Person', name: site.author, url: absolute('ueber/') };
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Event', name: event.title, startDate: event.start, ...(event.end ? { endDate: event.end } : {}),
+  eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: loc?.online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+  ...(place ? { location: place } : {}), ...(event.summary ? { description: event.summary } : {}), inLanguage: lang, url: event.url,
+  ...(event.role === 'speaker' ? { performer: person } : { organizer: person }),
+  ...(event.registration ? { offers: { '@type': 'Offer', url: event.registration.url, price: event.registration.free ? '0' : undefined, priceCurrency: event.registration.free ? 'EUR' : undefined } } : {}),
+};
+---
+<Base title={plain(event.title)} description={plain(event.summary ?? event.title)}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <header class="article-header wrap">
+    <a class="back-link" href={href('termine/')}>← All events</a>
+    <p class="labels"><span class="label">{roleLabel(event.role)}</span>{event.series && <span class="label">{event.series}</span>}{past && <span class="label">vergangen</span>}</p>
+    <h1 lang={lang}>{event.title}</h1>
+    <p class="meta"><time datetime={event.start}>{eventDate(event)}</time>{time && <span>{time}</span>}{loc && <span>{loc.online ? 'Online' : [loc.name, loc.address, loc.city].filter(Boolean).join(', ')}</span>}{event.language && <span>{event.language === 'en' ? 'Englisch' : 'Deutsch'}</span>}</p>
+  </header>
+  <div class="wrap section"><div class="prose">
+    {event.summary && <p lang={lang}>{event.summary}</p>}
+    {event.note && <p class="meta">{event.note} Stand: {events.updatedAt.split('-').reverse().join('.')}</p>}
+    {event.sessions && event.sessions.length > 0 && <>
+      <h2>{event.role === 'speaker' ? 'Meine Session' : 'Agenda'}</h2>
+      <ul class="session-list">{event.sessions.map(s => <li lang={lang}><strong>{s.url ? <a rel="noopener" href={s.url}>{s.title}</a> : s.title}</strong>{s.speakers && s.speakers.length > 0 && <span class="meta"> · {s.speakers.join(', ')}</span>}</li>)}</ul>
+    </>}
+    {event.registration && <p>{event.registration.free ? 'Kostenlos. ' : ''}{event.registration.required ? 'Anmeldung erforderlich: ' : 'Anmeldung: '}<a rel="noopener" href={event.registration.url}>{event.registration.label ?? 'Zur Anmeldung'}</a></p>}
+    {(event.slides || event.recording || event.article) && <p>{[event.slides && <a rel="noopener" href={event.slides}>Folien</a>, event.recording && <a rel="noopener" href={event.recording}>Aufzeichnung</a>, event.article && <a rel="noopener" href={event.article}>Artikel zum Thema</a>].filter(Boolean).flatMap((x, i) => i ? [' · ', x] : [x])}</p>}
+    <p><a rel="noopener" href={event.url}>Quelle und aktuelle Angaben beim Veranstalter</a> · <a href={href('termine/')}>Alle Events</a></p>
+  </div></div>
+</Base>

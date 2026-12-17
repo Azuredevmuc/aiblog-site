@@ -32,6 +32,10 @@ test('published output is useful as a source, draft-free and reproducible',{time
   const yt=await import('../src/lib/youtube-feed.mjs');
   const videoSnapshot=yt.mergeSnapshot(null,yt.parseFeed(await readFile(path.join(root,'tests/fixtures/youtube-feed.xml'),'utf8')),'2026-12-17T00:00:00.000Z');
   await writeFile(path.join(sandbox,'src/data/youtube.json'),JSON.stringify(videoSnapshot));
+  const eventsFixture={updatedAt:'2026-12-17',events:[
+   {slug:'zukunft-test',title:'Zukünftiges Testevent <script>alert(1)</script>',role:'speaker',start:'2099-05-04',location:{name:'Testhalle',city:'Bremen'},url:'https://example.org/zukunft',sessions:[{title:'Testvortrag',speakers:['Ralf Richter']}]},
+   {slug:'vergangen-test',title:'Vergangenes Testevent',role:'organizer',series:'Testgruppe',start:'2020-03-04T17:30',end:'2020-03-04T20:30',language:'en',location:{name:'Testhaus',address:'Teststraße 1',city:'München',country:'DE'},url:'https://example.org/vergangen',registration:{url:'https://example.org/anmelden',required:true,free:true}}]};
+  await writeFile(path.join(sandbox,'src/data/events.json'),JSON.stringify(eventsFixture));
 
   const fixtureImage=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==','base64');
   await writeFile(path.join(sandbox,'public/media/site-verification-fixture.png'),fixtureImage);
@@ -117,6 +121,17 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   assert.doesNotMatch(videoPage,/<script>alert\(1\)/);
   assert.match(await readFile(path.join(dist,'videos/index.html'),'utf8'),/Global Azure Recap/);
   assert.match(await readFile(path.join(dist,'sitemap.xml'),'utf8'),/videos\/global-azure-recap/);
+  const eventPage=await readFile(path.join(dist,'termine/vergangen-test/index.html'),'utf8');
+  assert.match(eventPage,/"@type":"Event"/);
+  assert.match(eventPage,/"startDate":"2020-03-04T17:30"/);
+  assert.match(eventPage,/17:30–20:30\u00a0Uhr|17:30–20:30&#160;Uhr|17:30–20:30 Uhr/);
+  assert.match(eventPage,/vergangen/);
+  const futureEvent=await readFile(path.join(dist,'termine/zukunft-test/index.html'),'utf8');
+  assert.doesNotMatch(futureEvent,/<script>alert\(1\)/,'Event-Titel werden maskiert');
+  const eventList=await readFile(path.join(dist,'termine/index.html'),'utf8');
+  assert.ok(eventList.indexOf('Kommende Termine')<eventList.indexOf('Zukünftiges Testevent')&&eventList.indexOf('Zukünftiges Testevent')<eventList.indexOf('Archiv 2020'),'Kommende vor Archiv');
+  assert.match(await readFile(path.join(dist,'index.html'),'utf8'),/Nächste Termine/);
+  assert.match(await readFile(path.join(dist,'sitemap.xml'),'utf8'),/termine\/vergangen-test/);
   const feed=await readFile(path.join(dist,'feed.xml'),'utf8');
   const sitemap=await readFile(path.join(dist,'sitemap.xml'),'utf8');
   assert.match(feed,/Veröffentlichte Testperspektive/);

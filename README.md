@@ -34,3 +34,13 @@ Die Folgen stammen aus dem öffentlichen Buzzsprout-Feed und liegen als geprüft
 ## Videos (YouTube)
 
 Die Videos stammen aus dem öffentlichen Feed des Kanals und liegen als geprüfter Schnappschuss in `src/data/youtube.json`, die Vorschaubilder selbst gehostet unter `public/videos/thumbs/` (verkleinert, WebP). Der Build ruft nichts von YouTube ab. `YOUTUBE_CHANNEL_ID=UC… npm run youtube:sync` aktualisiert den Stand lokal; der Workflow „Synchronise YouTube videos“ tut das täglich (Repository-Variable `YOUTUBE_CHANNEL_ID`) und öffnet einen Pull Request. Der Feed liefert nur die neuesten Videos, bereits bekannte bleiben im Schnappschuss erhalten. Ein Video lädt erst nach Klick von `youtube-nocookie.com`.
+
+## Events (`/termine/`)
+
+Die Termine stehen in `src/data/events.json` und werden beim Build geprüft (`src/lib/events-data.mjs`, Test `tests/events.test.mjs`). Ein ungültiger Eintrag bricht den Build ab.
+
+Pflicht: `slug`, `title`, `role` (`speaker` oder `organizer`), `start` (`YYYY-MM-DD` oder `YYYY-MM-DDTHH:MM`, Berliner Ortszeit), `url` (https, Quelle).
+Optional: `end` (gleiches Format wie `start`), `series`, `language` (`de`/`en`), `location` (`name`, `address`, `city`, `country` oder `online: true`), `summary`, `note`, `registration` (`url`, `required`, `free`, `label`), `sessions` (`title`, `url`, `start`, `speakers`), `slides`, `recording`, `article`.
+Angaben, die auf der Quellseite fehlen, bleiben leer. Es wird nichts ergänzt, was nicht belegt ist.
+
+Ob ein Termin „kommend“ oder „Archiv“ ist, entscheidet das Datum beim Build. Nach einem Termin wandert er also mit dem nächsten Release ins Archiv.

@@ -1,0 +1,11 @@
+---
+import { href } from '../lib/site';
+import { eventDate, eventTime, placeLabel, roleLabel } from '../lib/events';
+const { event } = Astro.props;
+const time = eventTime(event), place = placeLabel(event);
+---
+<article class="event-card">
+  <p class="label-line"><span class="label">{roleLabel(event.role)}</span>{event.series && <span class="label">{event.series}</span>}</p>
+  <h3 lang={event.language ?? 'de'}><a href={href(`termine/${event.slug}/`)}>{event.title}</a></h3>
+  <p class="meta"><time datetime={event.start}>{eventDate(event)}</time>{time && <span>{time}</span>}{place && <span>{place}</span>}</p>
+</article>
