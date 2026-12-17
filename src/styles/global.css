@@ -296,7 +296,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .profile .hero-card { width: 100%; }
 .mvp-frame { display: grid; place-items: center; width: 100%; padding: var(--space-lg); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
 .mvp-frame:hover { border-color: var(--accent-decorative); }
-.mvp-badge { display: block; width: 9rem; max-width: 100%; height: auto; }
+.mvp-badge { display: block; width: 14rem; max-width: 100%; height: auto; }
 @media (min-width: 64rem) {
   .hero-split { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-3xl); }
   .profile { justify-self: end; }
