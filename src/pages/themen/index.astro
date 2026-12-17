@@ -4,12 +4,12 @@ import ArticleRow from '../../components/ArticleRow.astro';
 import { visibleArticles, topicsOf, href } from '../../lib/site';
 const topics = topicsOf(await visibleArticles());
 ---
-<Base title="Topics" description="Browse articles by topic.">
-  <header class="page-intro wrap"><p class="eyebrow">[explore]</p><h1>Topics</h1><p>Topics connect content across formats. Choose one to see what has been written about it.</p></header>
+<Base title="Topics" description="Artikel nach Thema durchsuchen.">
+  <header class="page-intro wrap"><p class="eyebrow">[explore]</p><h1>Topics</h1><p>Themen verbinden Inhalte über Formate hinweg. Wähle eines, um zu sehen, was dazu geschrieben wurde.</p></header>
   <div class="wrap">
     {topics.length > 0 ? <>
       <ul class="topic-cloud" aria-label="All topics">{topics.map(topic => <li><a href={`#${topic.slug}`}>[{topic.name}]<span class="count">{topic.articles.length}</span></a></li>)}</ul>
       {topics.map(topic => <section id={topic.slug} class="topic-detail" aria-labelledby={`${topic.slug}-title`}><h2 id={`${topic.slug}-title`}>[{topic.name}]</h2><div class="article-list">{topic.articles.map(article => <ArticleRow article={article} />)}</div></section>)}
-    </> : <div class="empty-state"><h2>No topics yet.</h2><p>Topics appear with the first articles.</p><a href={href('artikel/')}>Go to articles</a></div>}
+    </> : <div class="empty-state"><h2>Noch keine Themen.</h2><p>Themen erscheinen mit den ersten Artikeln.</p><a href={href('artikel/')}>Zu den Artikeln</a></div>}
   </div>
 </Base>

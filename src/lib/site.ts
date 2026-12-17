@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 export const site = {
   title: 'somewhat[else]', author: 'Ralf Richter', tagline: 'A slightly different perspective.',
-  description: 'A slightly different perspective. Independent notes on technology, Azure, AI, software architecture and ideas by Ralf Richter.',
+  description: 'A slightly different perspective. Unabhängige Notizen zu Technologie, Azure, AI, Softwarearchitektur und Ideen von Ralf Richter.',
 };
 export const isDraftPreview = import.meta.env.DEV && import.meta.env.PREVIEW_DRAFTS === 'true';
 export const href = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
