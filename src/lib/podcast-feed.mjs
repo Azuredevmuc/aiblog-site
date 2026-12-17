@@ -107,7 +107,7 @@ export function parseFeed(xml) {
     if (html && !/^<(p|ul|ol|h3|h4|blockquote)>/.test(html)) html = `<p>${html}</p>`;
     const episodeNumber = Number.parseInt(tagText(item, 'itunes:episode'), 10);
     const season = Number.parseInt(tagText(item, 'itunes:season'), 10);
-    const description = plainText(html);
+    const description = plainText(html).replace(/^Send us Fan Mail\s*/i, '');
     episodes.push({
       guid,
       title,

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Player from '../../components/Player.astro';
 import { href, absolute } from '../../lib/site';
-import { podcast, episodeDate, durationLabel, isoDuration } from '../../lib/podcast';
+import { podcast, episodeDate, isoDuration } from '../../lib/podcast';
 export function getStaticPaths() { return podcast.episodes.map(episode => ({ params: { slug: episode.slug }, props: { episode } })); }
 const { episode } = Astro.props;
 const url = absolute(`podcast/${episode.slug}/`);
@@ -10,15 +10,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'PodcastEpisode', na
 ---
 <Base title={episode.title} description={episode.summary}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
-  <header class="article-header wrap" lang={episode.lang}>
-    <a class="back-link" href={href('podcast/')}>← All episodes</a>
-    <p class="labels"><span class="label">podcast{episode.episode ? ` · #${episode.episode}` : ''}</span></p>
-    <h1>{episode.title}</h1>
-    <p class="meta"><time datetime={episode.publishedAt}>{episodeDate(episode.publishedAt)}</time>{episode.durationSeconds > 0 && <span>{durationLabel(episode.durationSeconds)}</span>}<span>{podcast.hosts.join(' · ')}</span></p>
-  </header>
   <div class="wrap section">
-    {episode.audioUrl ? <Player src={episode.audioUrl} title={episode.title} sourceUrl={episode.sourceUrl} /> : <p class="meta">{episode.sourceUrl ? <a href={episode.sourceUrl}>Folge bei Buzzsprout anhören</a> : <a href={podcast.buzzsprout}>Folgen bei Buzzsprout anhören</a>}</p>}
-    <div class="prose" lang={episode.lang} set:html={episode.html} />
+    <a class="back-link" href={href('podcast/')}>← All episodes</a>
+    {episode.audioUrl
+      ? <Player episode={episode} />
+      : <header class="player"><p class="player-label">[ Podcast{episode.episode ? ` / Episode ${String(episode.episode).padStart(3, '0')}` : ''} ]</p><h1>{episode.title}</h1><p class="player-meta"><time datetime={episode.publishedAt}>{episodeDate(episode.publishedAt)}</time></p><p class="player-fallback"><a href={episode.sourceUrl || podcast.buzzsprout}>Bei Buzzsprout anhören</a></p></header>}
+    <div id="show-notes" class="prose" lang={episode.lang} set:html={episode.html} />
     <p><a href={href('podcast/')}>Alle Folgen</a> · <a rel="noopener" href={podcast.apple}>Apple Podcasts</a> · <a rel="noopener" href={podcast.rss}>Podcast-RSS</a></p>
   </div>
   <script>import '../../scripts/player.js'</script>
