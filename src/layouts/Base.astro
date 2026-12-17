@@ -9,7 +9,7 @@ const { title, description = site.description, article = false, locale = 'en_GB'
 const pageTitle = title ? `${title} | ${site.title}` : `${site.title} – ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, import.meta.env.SITE).href;
 const path = Astro.url.pathname;
-const nav = [{ path: 'artikel/', label: 'Articles' }, { path: 'podcast/', label: 'Podcast' }, { path: 'videos/', label: 'Videos' }, { path: 'themen/', label: 'Topics' }, { path: 'ueber/', label: 'About' }];
+const nav = [{ path: 'artikel/', label: 'Articles' }, { path: 'podcast/', label: 'Podcast' }, { path: 'themen/', label: 'Topics' }, { path: 'ueber/', label: 'About' }];
 ---
 <!doctype html>
 <html lang="de">
@@ -60,7 +60,7 @@ const nav = [{ path: 'artikel/', label: 'Articles' }, { path: 'podcast/', label:
     <div class="wrap footer-top">
       <div><Wordmark class="footer-mark" /><p>{site.tagline}</p></div>
       <nav class="footer-links" aria-label="Footer" lang="en">
-        <a href={href('artikel/')}>Articles</a><a href={href('podcast/')}>Podcast</a><a href={href('videos/')}>Videos</a><a href={href('themen/')}>Topics</a><a href={href('ueber/')}>About</a><a href={href('feed.xml')}>RSS feed</a>
+        <a href={href('artikel/')}>Articles</a><a href={href('podcast/')}>Podcast</a><a href={href('themen/')}>Topics</a><a href={href('ueber/')}>About</a><a href={href('feed.xml')}>RSS feed</a>
       </nav>
     </div>
     <div class="wrap footer-bottom"><span>© 2026 {site.author}</span><span>[e] written by one curious mind</span></div>

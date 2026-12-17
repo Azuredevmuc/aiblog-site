@@ -30,7 +30,3 @@ Das Veröffentlichungsprotokoll auf der Branch release-state ist öffentlich. Es
 ## Podcast (Decode AI)
 
 Die Folgen stammen aus dem öffentlichen Buzzsprout-Feed und liegen als geprüfter Schnappschuss in `src/data/podcast.json`. Der Build ruft den Feed nicht ab und bleibt reproduzierbar. `npm run podcast:sync` aktualisiert den Schnappschuss lokal; der Workflow „Synchronise podcast episodes“ tut das täglich und öffnet einen Pull Request. Nichts wird ohne Merge und manuellen Release veröffentlicht. Audio-Dateien werden nicht kopiert und erst nach Klick auf „Folge abspielen“ geladen.
-
-## Videos (YouTube)
-
-Die Videos stammen aus dem öffentlichen Feed des Kanals und liegen als geprüfter Schnappschuss in `src/data/youtube.json`, die Vorschaubilder selbst gehostet unter `public/videos/thumbs/` (verkleinert, WebP). Der Build ruft nichts von YouTube ab. `YOUTUBE_CHANNEL_ID=UC… npm run youtube:sync` aktualisiert den Stand lokal; der Workflow „Synchronise YouTube videos“ tut das täglich (Repository-Variable `YOUTUBE_CHANNEL_ID`) und öffnet einen Pull Request. Der Feed liefert nur die neuesten Videos, bereits bekannte bleiben im Schnappschuss erhalten. Ein Video lädt erst nach Klick von `youtube-nocookie.com`.
