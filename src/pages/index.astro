@@ -29,12 +29,12 @@ const mvpProfile = 'https://mvp.microsoft.com/de-DE/MVP/profile/90af9d6f-ef18-eb
   <section class="section wrap" aria-labelledby="latest">
     <div class="section-heading"><h2 id="latest">Neueste Artikel</h2>{articles.length > 0 && <a href={href('artikel/')}>Alle Artikel</a>}</div>
     {articles.length > 0
-      ? <div class="article-list">{articles.slice(0, 3).map(article => <ArticleRow article={article} />)}</div>
+      ? <div class="card-grid">{articles.slice(0, 3).map((article, i) => <ArticleRow article={article} variant="card" featured={i === 0} />)}</div>
       : <div class="empty-state"><h3>Die ersten Artikel sind unterwegs.</h3><p>Freigegebene Artikel erscheinen hier und im RSS-Feed.</p><a href={href('feed.xml')}>RSS-Feed öffnen</a></div>}
   </section>
   {episodes.length > 0 && <section class="section wrap" aria-labelledby="episodes">
     <div class="section-heading"><h2 id="episodes">Neueste Podcast-Folgen</h2><a href={href('podcast/')}>Alle Folgen</a></div>
-    <div class="article-list">{episodes.map(episode => <EpisodeRow episode={episode} />)}</div>
+    <div class="card-grid card-grid-3">{episodes.map(episode => <EpisodeRow episode={episode} variant="card" />)}</div>
   </section>}
   {topics.length >= 3 && <section class="section wrap" aria-labelledby="topics">
     <div class="section-heading"><h2 id="topics">Themen</h2><a href={href('themen/')}>Alle Themen</a></div>

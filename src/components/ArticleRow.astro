@@ -1,10 +1,10 @@
 ---
 import { href, date, readingMinutes, readingLabel, topicSlug } from '../lib/site';
-const { article } = Astro.props;
+const { article, variant = 'row', featured = false } = Astro.props;
 const d = article.data;
 const url = href(`artikel/${article.id}/`);
 ---
-<article class="article-row" lang={d.lang}>
+<article class:list={['article-row', variant === 'card' && 'card', featured && 'card-featured']} lang={d.lang}>
   <div class="labels">{d.topics.map((topic: string) => <a class="label" href={href(`themen/#${topicSlug(topic)}`)}>{topic.toLowerCase()}</a>)}</div>
   {d.status === 'draft' && <p class="meta">Draft · not approved</p>}
   <h3><a href={url}>{d.title}</a></h3>

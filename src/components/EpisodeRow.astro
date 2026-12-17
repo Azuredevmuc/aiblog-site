@@ -1,9 +1,9 @@
 ---
 import { href } from '../lib/site';
 import { episodeDate, durationLabel } from '../lib/podcast';
-const { episode } = Astro.props;
+const { episode, variant = 'row', featured = false } = Astro.props;
 ---
-<article class="article-row" lang={episode.lang}>
+<article class:list={['article-row', variant === 'card' && 'card', featured && 'card-featured']} lang={episode.lang}>
   <div class="labels"><span class="label">podcast{episode.episode ? ` · #${episode.episode}` : ''}</span></div>
   <h3><a href={href(`podcast/${episode.slug}/`)}>{episode.title}</a></h3>
   <p>{episode.summary}</p>
