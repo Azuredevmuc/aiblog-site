@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>AzureDevMuc</title>
+ <entry>
+  <id>yt:video:abcdefghijk</id><yt:videoId>abcdefghijk</yt:videoId><yt:channelId>UCabcdefghijklmnopqrstuv</yt:channelId>
+  <title>Azure Container Apps in der Praxis &amp; Kosten</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=abcdefghijk"/>
+  <published>2026-11-02T10:00:00+00:00</published><updated>2026-11-03T10:00:00+00:00</updated>
+  <media:group><media:title>x</media:title><media:thumbnail url="https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Wir zeigen, wie ihr Container Apps im Alltag nutzt.
+
+Mehr dazu: https://example.org/doku?a=1&amp;b=2.
+&lt;script&gt;alert(1)&lt;/script&gt; und javascript:alert(2)</media:description></media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ZZZZZZZZZZZ</id><yt:videoId>ZZZZZZZZZZZ</yt:videoId>
+  <title>Kaputter Eintrag ohne Datum</title>
+  <media:group><media:description>x</media:description></media:group>
+ </entry>
+ <entry>
+  <id>yt:video:lmnopqrstuv</id><yt:videoId>lmnopqrstuv</yt:videoId>
+  <title>Global Azure Recap</title>
+  <published>2026-05-10T08:00:00+00:00</published>
+  <media:group><media:description>A short recap of the event with the speakers and the sessions we enjoyed the most this year.</media:description></media:group>
+ </entry>
+</feed>

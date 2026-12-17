@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { href, absolute } from '../../lib/site';
+import { youtube, videoDate, watchUrl } from '../../lib/videos';
+export function getStaticPaths() { return youtube.videos.map(video => ({ params: { slug: video.slug }, props: { video } })); }
+const { video } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'VideoObject', name: video.title, description: video.summary || video.title, uploadDate: video.publishedAt, inLanguage: video.lang, embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`, url: absolute(`videos/${video.slug}/`), ...(video.thumbnail ? { thumbnailUrl: absolute(`videos/thumbs/${video.id}.webp`) } : {}) };
+---
+<Base title={video.title} description={video.summary || video.title}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <header class="article-header wrap" lang={video.lang}>
+    <a class="back-link" href={href('videos/')}>← All videos</a>
+    <p class="labels"><span class="label">video</span></p>
+    <h1>{video.title}</h1>
+    <p class="meta"><time datetime={video.publishedAt}>{videoDate(video.publishedAt)}</time><span>{youtube.title}</span></p>
+  </header>
+  <div class="wrap section">
+    <a class="video-facade" href={watchUrl(video.id)} data-video-id={video.id} data-title={video.title} aria-label={`Video abspielen: ${video.title}`}>
+      {video.thumbnail ? <img src={href(`videos/thumbs/${video.id}.webp`)} width="480" height="270" alt="" decoding="async" /> : <span class="video-facade-fallback">[e]</span>}
+    </a>
+    <p class="video-note meta">Mit dem Klick lädst du das Video von YouTube (youtube-nocookie.com). Dabei werden Daten an YouTube übertragen. <a rel="noopener" href={watchUrl(video.id)}>Auf YouTube ansehen</a></p>
+    {video.html && <div class="prose" lang={video.lang} set:html={video.html} />}
+    <p><a href={href('videos/')}>Alle Videos</a> · <a rel="noopener" href={youtube.channel}>Kanal auf YouTube</a></p>
+  </div>
+  <script>import '../../scripts/video-facade.js'</script>
+</Base>
