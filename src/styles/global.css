@@ -238,3 +238,7 @@ tbody tr:last-child td { border-bottom: 0; }
   pre, .table-scroll, .callout, img { break-inside: avoid; }
   .table-scroll, pre.astro-code { overflow: visible; white-space: pre-wrap; }
 }
+
+.prose .link-list { list-style: none; margin: 0 0 var(--space-lg); padding: 0; }
+.link-list li { padding-block: var(--space-sm); border-top: 1px solid var(--border); }
+.link-list li:last-child { border-bottom: 1px solid var(--border); }
