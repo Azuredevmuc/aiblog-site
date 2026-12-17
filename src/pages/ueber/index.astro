@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import MvpBadge from '../../components/MvpBadge.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
 import { absolute, href, site } from '../../lib/site';
 const schema = { '@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:site.author,url:absolute('ueber/'),sameAs:['https://www.linkedin.com/in/richterralf/','https://github.com/Azuredevmuc','https://www.youtube.com/c/AzureDevMuc','https://www.decodeai.de/','https://mvp.microsoft.com/de-DE/MVP/profile/90af9d6f-ef18-eb11-a813-000d3a8dfe0d'],knowsAbout:['AI-Strategie','Organisatorischer Change','Microsoft Azure','Microsoft Foundry','DevOps']} };
 ---
@@ -8,11 +8,7 @@ const schema = { '@context':'https://schema.org','@type':'ProfilePage',mainEntit
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
   <header class="page-intro wrap"><p class="eyebrow">[e] about</p><h1>Von der Strategie bis zur Werkbank.</h1><p>Ich verbinde die Perspektiven, die Unternehmen für wirksame AI brauchen.</p></header>
   <div class="wrap about-grid">
-    <figure class="portrait">
-      <img src={href('media/ralf-richter-800.webp')} srcset={`${href('media/ralf-richter-480.webp')} 480w, ${href('media/ralf-richter-800.webp')} 800w`} sizes="(min-width: 64rem) 16rem, min(20rem, 100vw)" width="800" height="1000" alt="Porträt von Ralf Richter: ein Mann mit kurzen grauen Haaren in einem dunkelblauen Hemd mit gemusterten Manschetten, der ein Smartphone in der Hand hält" decoding="async" />
-      <figcaption>{site.author}</figcaption>
-    </figure>
-    <MvpBadge />
+    <ProfileCard />
     <div class="prose">
       <h2 id="perspektive">Meine Perspektive</h2>
       <p>Ich unterstütze Unternehmen vom Mittelstand bis zum Enterprise bei der Einführung von AI – vom Gespräch mit dem C-Level über die Zusammenarbeit mit Teams bis zur technischen Umsetzung.</p>
