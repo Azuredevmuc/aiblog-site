@@ -246,8 +246,9 @@
         "2026-12-17",
         "2026-12-18"
       ],
-      "status": "reserved",
-      "reservedAt": "2026-12-17T15:15:38.058Z"
+      "status": "published",
+      "reservedAt": "2026-12-17T15:15:38.058Z",
+      "publishedAt": "2026-12-17T15:15:48.148Z"
     }
   ]
 }
