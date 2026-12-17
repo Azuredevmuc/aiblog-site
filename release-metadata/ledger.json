@@ -81,6 +81,26 @@
       "status": "published",
       "reservedAt": "2026-12-17T10:03:11.527Z",
       "publishedAt": "2026-12-17T10:03:20.255Z"
+    },
+    {
+      "id": "e309b6dc081ffa4d77eeb54b0e4fd964fdc0dce3:ae1117b3efcc34c157bddd956797d8810816e16ce9496d2b850251d239339955",
+      "revision": "e309b6dc081ffa4d77eeb54b0e4fd964fdc0dce3",
+      "digest": "ae1117b3efcc34c157bddd956797d8810816e16ce9496d2b850251d239339955",
+      "actor": "Azuredevmuc",
+      "articles": [
+        {
+          "id": "faster-to-disaster-wenn-ai-fehler-durch-den-prozess-beschleunigt",
+          "sha256": "e9e417ca73ee81a7685f968045d01fc8b98f60b06340ebf1dce520c897a7e26f"
+        }
+      ],
+      "newIds": [],
+      "day": "2026-12-17",
+      "reservedDays": [
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "status": "reserved",
+      "reservedAt": "2026-12-17T12:39:25.095Z"
     }
   ]
 }
