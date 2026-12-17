@@ -4,11 +4,16 @@ import Wordmark from '../components/Wordmark.astro';
 import interUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url';
 import newsreaderUrl from '../assets/fonts/newsreader-latin-wght-normal.woff2?url';
 import { site, href, absolute, isDraftPreview } from '../lib/site';
-interface Props { title?: string; description?: string; article?: boolean; locale?: string; noindex?: boolean; }
-const { title, description = site.description, article = false, locale = 'en_GB', noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; article?: boolean; locale?: string; noindex?: boolean; image?: string; }
+const { title, description = site.description, article = false, locale = 'en_GB', noindex = false, image } = Astro.props;
 const pageTitle = title ? `${title} | ${site.title}` : `${site.title} – ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, import.meta.env.SITE).href;
 const path = Astro.url.pathname;
+// Teilbild: pro Detailseite automatisch erzeugt (src/pages/share/), sonst die Markenkarte.
+const relative = path.slice(import.meta.env.BASE_URL.length - (import.meta.env.BASE_URL.endsWith('/') ? 1 : 0)).replace(/^\/+|\/+$/g, '').split('/');
+const detail = relative.length === 2 && ['artikel', 'podcast', 'videos', 'termine'].includes(relative[0]) ? relative.join('/') : 'default';
+const shareImage = image ?? absolute(`share/${detail}.png`);
+const shareAlt = detail === 'default' ? `${site.title} – ${site.tagline}` : `Teilbild: ${title ?? site.title}`;
 const nav = [{ path: 'artikel/', label: 'Articles' }, { path: 'podcast/', label: 'Podcast' }, { path: 'videos/', label: 'Videos' }, { path: 'termine/', label: 'Events' }, { path: 'themen/', label: 'Topics' }, { path: 'ueber/', label: 'About' }];
 ---
 <!doctype html>
@@ -37,6 +42,16 @@ const nav = [{ path: 'artikel/', label: 'Articles' }, { path: 'podcast/', label:
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={locale} />
+  <meta property="og:image" content={shareImage} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={shareAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={shareImage} />
+  <meta name="twitter:image:alt" content={shareAlt} />
   <title>{pageTitle}</title>
 </head>
 <body>

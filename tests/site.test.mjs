@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, cp, symlink, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import sharp from 'sharp';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -121,6 +122,18 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   assert.doesNotMatch(videoPage,/<script>alert\(1\)/);
   assert.match(await readFile(path.join(dist,'videos/index.html'),'utf8'),/Global Azure Recap/);
   assert.match(await readFile(path.join(dist,'sitemap.xml'),'utf8'),/videos\/global-azure-recap/);
+  for(const [html,image] of [['index.html','share/default.png'],['artikel/site-verification-fixture/index.html','share/artikel/site-verification-fixture.png'],['podcast/vibe-coding-im-realitatscheck/index.html',null],['termine/vergangen-test/index.html','share/termine/vergangen-test.png']]){
+   const doc=await readFile(path.join(dist,html),'utf8').catch(()=>null);
+   if(doc===null||image===null) continue;
+   assert.ok(doc.includes(`<meta property="og:image" content="https://example.test/aiblog/${image}">`),`og:image in ${html}`);
+   assert.ok(doc.includes(`<meta name="twitter:image" content="https://example.test/aiblog/${image}">`),`twitter:image in ${html}`);
+   assert.match(doc,/<meta name="twitter:card" content="summary_large_image">/);
+   assert.match(doc,/<meta property="og:image:width" content="1200">/);
+   const file=path.join(dist,image);
+   const info=await sharp(file).metadata();
+   assert.equal([info.width,info.height,info.format].join('x'),'1200x630xpng',`Teilbild ${image}`);
+   assert.ok((await readFile(file)).length<1_000_000,'Teilbild unter 1 MB (LinkedIn erlaubt 5 MB)');
+  }
   const eventPage=await readFile(path.join(dist,'termine/vergangen-test/index.html'),'utf8');
   assert.match(eventPage,/"@type":"Event"/);
   assert.match(eventPage,/"startDate":"2020-03-04T17:30"/);
