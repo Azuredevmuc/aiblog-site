@@ -1,0 +1,52 @@
+name: Synchronise YouTube videos
+run-name: YouTube channel synchronisation
+# Holt täglich den öffentlichen Kanal-Feed samt Vorschaubildern und schlägt Änderungen als Pull Request vor.
+# Es wird nichts veröffentlicht: Erst der Merge und der manuelle Release (Prepare/Publish Pages release) bringen neue Videos live.
+# Die Kanal-ID (beginnt mit UC) steht als Repository-Variable YOUTUBE_CHANNEL_ID; sie ist öffentlich und kein Geheimnis.
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: youtube-sync
+  cancel-in-progress: false
+env:
+  BRANCH: automation/youtube-sync
+  YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, node24
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0, node24
+        with:
+          node-version-file: .node-version
+      - name: Install dependencies
+        run: npm ci
+      - name: Fetch channel feed and thumbnails
+        run: node scripts/youtube-sync.mjs
+      - name: Only the snapshot and thumbnails may change
+        run: |
+          git add -A -n >/dev/null
+          bad="$(git status --porcelain --untracked-files=all | sed 's/^...//' | grep -Ev '^(src/data/youtube\.json|public/videos/thumbs/[A-Za-z0-9_-]{11}\.webp)$' || true)"
+          if [ -n "$bad" ]; then echo "Unerwartete Änderungen:"; echo "$bad"; exit 1; fi
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Keine Änderung."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/youtube.json public/videos/thumbs
+          git commit -m "Videos: neue Einträge aus dem Kanal-Feed übernommen"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "Videos: neue Einträge aus dem YouTube-Kanal" --body "Automatische Übernahme des öffentlichen Kanal-Feeds (nur src/data/youtube.json und Vorschaubilder unter public/videos/thumbs). Nach dem Merge erscheinen die Videos mit dem nächsten manuellen Release."
+          fi
