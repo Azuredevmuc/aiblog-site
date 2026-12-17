@@ -3,10 +3,13 @@ import Base from '../layouts/Base.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import EpisodeRow from '../components/EpisodeRow.astro';
 import { href, site, visibleArticles, topicsOf } from '../lib/site';
+import VideoCard from '../components/VideoCard.astro';
 import { podcast } from '../lib/podcast';
+import { youtube } from '../lib/videos';
 const articles = await visibleArticles();
 const topics = topicsOf(articles);
 const episodes = podcast.episodes.slice(0, 3);
+const videos = youtube.videos.slice(0, 3);
 const mvpProfile = 'https://mvp.microsoft.com/de-DE/MVP/profile/90af9d6f-ef18-eb11-a813-000d3a8dfe0d';
 ---
 <Base>
@@ -35,6 +38,10 @@ const mvpProfile = 'https://mvp.microsoft.com/de-DE/MVP/profile/90af9d6f-ef18-eb
   {episodes.length > 0 && <section class="section wrap" aria-labelledby="episodes">
     <div class="section-heading"><h2 id="episodes">Neueste Podcast-Folgen</h2><a href={href('podcast/')}>Alle Folgen</a></div>
     <div class="card-grid card-grid-3">{episodes.map(episode => <EpisodeRow episode={episode} variant="card" />)}</div>
+  </section>}
+  {videos.length > 0 && <section class="section wrap" aria-labelledby="videos">
+    <div class="section-heading"><h2 id="videos">Neueste Videos</h2><a href={href('videos/')}>Alle Videos</a></div>
+    <div class="video-grid">{videos.map(video => <VideoCard video={video} />)}</div>
   </section>}
   {topics.length >= 3 && <section class="section wrap" aria-labelledby="topics">
     <div class="section-heading"><h2 id="topics">Themen</h2><a href={href('themen/')}>Alle Themen</a></div>

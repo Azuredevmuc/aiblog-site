@@ -29,6 +29,9 @@ test('published output is useful as a source, draft-free and reproducible',{time
   await mkdir(path.join(sandbox,'public/media'),{recursive:true});
   const podcastSnapshot=(await import('../src/lib/podcast-feed.mjs')).mergeSnapshot(null,(await import('../src/lib/podcast-feed.mjs')).parseFeed(await readFile(path.join(root,'tests/fixtures/podcast-feed.xml'),'utf8')),'2026-12-17T00:00:00.000Z');
   await writeFile(path.join(sandbox,'src/data/podcast.json'),JSON.stringify(podcastSnapshot));
+  const yt=await import('../src/lib/youtube-feed.mjs');
+  const videoSnapshot=yt.mergeSnapshot(null,yt.parseFeed(await readFile(path.join(root,'tests/fixtures/youtube-feed.xml'),'utf8')),'2026-12-17T00:00:00.000Z');
+  await writeFile(path.join(sandbox,'src/data/youtube.json'),JSON.stringify(videoSnapshot));
 
   const fixtureImage=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==','base64');
   await writeFile(path.join(sandbox,'public/media/site-verification-fixture.png'),fixtureImage);
@@ -107,6 +110,13 @@ PRIVATE_DRAFT_DO_NOT_PUBLISH
   assert.match(podcastPage,/"@type":"PodcastEpisode"/);
   assert.match(await readFile(path.join(dist,'podcast/index.html'),'utf8'),/Vibe Coding im Realitätscheck/);
   assert.match(await readFile(path.join(dist,'sitemap.xml'),'utf8'),/podcast\/vibe-coding/);
+  const videoPage=await readFile(path.join(dist,'videos/azure-container-apps-in-der-praxis-kosten/index.html'),'utf8');
+  assert.match(videoPage,/class="video-facade" href="https:\/\/www\.youtube\.com\/watch\?v=abcdefghijk"/);
+  assert.doesNotMatch(videoPage,/<iframe|youtube-nocookie\.com\/embed\/abcdefghijk\?/,'Kein YouTube-Frame vor dem Klick');
+  assert.match(videoPage,/"@type":"VideoObject"/);
+  assert.doesNotMatch(videoPage,/<script>alert\(1\)/);
+  assert.match(await readFile(path.join(dist,'videos/index.html'),'utf8'),/Global Azure Recap/);
+  assert.match(await readFile(path.join(dist,'sitemap.xml'),'utf8'),/videos\/global-azure-recap/);
   const feed=await readFile(path.join(dist,'feed.xml'),'utf8');
   const sitemap=await readFile(path.join(dist,'sitemap.xml'),'utf8');
   assert.match(feed,/Veröffentlichte Testperspektive/);
