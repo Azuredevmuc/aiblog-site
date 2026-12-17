@@ -4,11 +4,11 @@ import ArticleRow from '../../components/ArticleRow.astro';
 import { visibleArticles, href } from '../../lib/site';
 const articles = await visibleArticles();
 ---
-<Base title="Articles" description="Articles and technical insights on Azure, AI and software architecture.">
-  <header class="page-intro wrap"><p class="eyebrow">[read]</p><h1>Articles</h1><p>Technical articles and insights. Newest first.</p></header>
+<Base title="Articles" description="Artikel und fachliche Einblicke zu Azure, AI und Softwarearchitektur.">
+  <header class="page-intro wrap"><p class="eyebrow">[read]</p><h1>Articles</h1><p>Fachartikel und Einblicke. Neueste zuerst.</p></header>
   <section class="wrap section" aria-label="All articles">
     {articles.length > 0
       ? <div class="article-list">{articles.map(article => <ArticleRow article={article} />)}</div>
-      : <div class="empty-state"><h2>No articles yet.</h2><p>Approved articles appear here and in the RSS feed.</p><a href={href('feed.xml')}>Open the RSS feed</a></div>}
+      : <div class="empty-state"><h2>Noch keine Artikel.</h2><p>Freigegebene Artikel erscheinen hier und im RSS-Feed.</p><a href={href('feed.xml')}>RSS-Feed öffnen</a></div>}
   </section>
 </Base>
