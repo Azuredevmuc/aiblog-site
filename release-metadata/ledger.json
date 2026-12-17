@@ -36,8 +36,9 @@
         "2026-12-17",
         "2026-12-18"
       ],
-      "status": "reserved",
-      "reservedAt": "2026-12-17T08:33:03.190Z"
+      "status": "published",
+      "reservedAt": "2026-12-17T08:33:03.190Z",
+      "publishedAt": "2026-12-17T08:33:12.441Z"
     }
   ]
 }
