@@ -1,0 +1,12 @@
+---
+// Porträtkarte mit Name, Rolle und Microsoft-MVP-Logo; gleich auf Startseite und About-Seite.
+import { href, site } from '../lib/site';
+import MvpBadge from './MvpBadge.astro';
+---
+<div class="profile">
+  <figure class="hero-card">
+    <img src={href('media/ralf-richter-800.webp')} srcset={`${href('media/ralf-richter-480.webp')} 480w, ${href('media/ralf-richter-800.webp')} 800w`} sizes="(min-width: 64rem) 20rem, min(20rem, 100vw)" width="800" height="1000" alt="Porträt von Ralf Richter: ein Mann mit kurzen grauen Haaren in einem dunkelblauen Hemd mit gemusterten Manschetten, der ein Smartphone in der Hand hält" decoding="async" fetchpriority="high" />
+    <figcaption><span class="profile-name">{site.author}</span><span class="profile-role">Azure &amp; AI Microsoft MVP</span></figcaption>
+  </figure>
+  <MvpBadge />
+</div>
