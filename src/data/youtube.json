@@ -1,1 +1,158 @@
-{ "channel": { "title": "AzureDevMuc" }, "fetchedAt": "", "videos": [] }
+{
+  "channel": {
+    "title": "AzureDevMuc"
+  },
+  "fetchedAt": "2026-12-17T13:46:50.897Z",
+  "videos": [
+    {
+      "slug": "faster-to-disaster",
+      "id": "HWzv_sSHDcI",
+      "title": "Faster To Disaster",
+      "publishedAt": "2026-12-16T09:04:40.000Z",
+      "summary": "Dein Agent arbeitet selbstständig, verwendet vorhandene Funktionen und liefert schnell. Die Tests sind grün. Leider hat er gerade etwas getan, das niemand wollte. AI beschleunigt auch technische Altlasten, schlechte…",
+      "html": "<p>Dein Agent arbeitet selbstständig, verwendet vorhandene Funktionen und liefert schnell. Die Tests sind grün. Leider hat er gerade etwas getan, das niemand wollte.<br>AI beschleunigt auch technische Altlasten, schlechte Prozesse und falsche Prioritäten.</p><p>Github Repo zum Talk: <a href=\"https://github.com/Azuredevmuc/frostfrei_demo\" rel=\"noopener noreferrer\">https://github.com/Azuredevmuc/frostfrei_demo</a></p><p>Kapitel:<br>00:00 Intro: Faster to Disaster<br>01:10 Die Geschichte: Der Agent tut, was keiner wollte<br>02:15 Vier Dinge, die ihr mitnehmt<br>03:20 Der Vorfall: Der Kostenagent in Azure AI Foundry<br>06:13 Demo Szenario A: Agent ohne Leitplanken<br>07:55 Ergebnis: Alle Tests grün, Backup gelöscht<br>09:45 Warum AI verstärkt (DORA 2025)<br>11:54 Verstärker 1: Technische Altlast<br>12:58 Verstärker 2: Schritte, die nirgends stehen<br>13:47 Verstärker 3: Was unter der Wasserlinie liegt<br>14:39 Die Kette einer falschen Annahme<br>15:10 Gegenmaßnahmen: Das Startset<br>16:06 Demo Szenario B: Agent mit Leitplanken<br>19:06 Die fünf Leitplanken<br>20:44 Tracing und Evaluation<br>22:03 Dasselbe Prinzip in Copilot Studio<br>22:45 Was heißt enterprise-tauglich?<br>25:13 Von Faster to Disaster zu Faster to Value<br>25:55 Kickstart: Tools für AI-gestützte Entwicklung<br>29:04 CGI AI Software Factory<br>31:36 Euer nächster Schritt<br>34:03 Fünf Fragen für euer Team<br>35:50 Fazit und Verabschiedung</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "global-azure-munich-2024",
+      "id": "xEEPIU_jxkQ",
+      "title": "Global Azure Munich 2024",
+      "publishedAt": "2024-04-18T21:41:35.000Z",
+      "summary": "Das diesjährige Global Azure Event findet endlich wieder vor Ort in München sowie im Live-Stream statt. Wir freuen uns, dass wir endlich wieder direkt bei Nordcloud Veranstaltungen durchführen können! Die Agenda…",
+      "html": "<p>Das diesjährige Global Azure Event findet endlich wieder vor Ort in München sowie im Live-Stream statt. Wir freuen uns, dass wir endlich wieder direkt bei Nordcloud Veranstaltungen durchführen können!</p><p>Die Agenda findet ihr hier: <a href=\"https://global.azuredev.org/\" rel=\"noopener noreferrer\">https://global.azuredev.org</a></p><p>Viel Spass!</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "aks-monitoring-finops",
+      "id": "8Y6fyVfz-uE",
+      "title": "AKS Monitoring & FinOps",
+      "publishedAt": "2024-03-08T07:34:27.000Z",
+      "summary": "We are happy to have two sessions prepared for you, that will both have an impact onto your daily business. Schedule: 18.00 - Open doors 18.30 - Cloud native observability platform on AKS 19:15 - Break 19:30 - Why…",
+      "html": "<p>We are happy to have two sessions prepared for you, that will both have an impact onto your daily business.</p><p>Schedule:</p><p>18.00 - Open doors<br>18.30 - Cloud native observability platform on AKS<br>19:15 - Break<br>19:30 - Why are costs exploding in cloud environments and how can a FinOps culture be set up?<br>20:15 - Networking<br>Session: \"Cloud native observability platform on AKS\"<br>Abstract: \"Would you like to collect logs and metrics from your Kubernetes infrastructure including your running applications with a central platform? Do you have an overview of costs and focus on open source technologies? We present an alternative solution for Azure Monitor, based on AKS + Prometheus + Grafana and Loki.\"<br>Speaker: \"Thomas Wiessner (Cloud Architect) und Alexander Barth (Cloud Architect)\"</p><p>Session: Why are Costs exploding in Cloud environments and how can a FinOps culture be set up?<br>Abstract: In this interactive session, David will dive into the typical situation in many environments and explain how the customers reached this state of exponentially increasing cloud costs. Afterwards, he dives into the basics of FinOps, explains the basics about cloud costs growth and some steps to quickly save a lot of money. Don´t miss this one!<br>Speaker: David das Neves has over 15 years of professional experience in cloud &amp; software engineering and his previous employers include Google and Microsoft. Due to his history, David has technical strengths with the cloud service providers GCP and Azure and is considered a subject matter expert in the PowerShell area. He is a regular speaker at RoundTables, MeetUps, and conferences. He has recently focused heavily on DevSecOps, SRE, and cloud computing up to strategic challenges such as cloud security and FinOps. Today, he is the CEO of shiftavenue, a high-tech consulting company focusing on digital transformation and technology with an additional focus on People, Teams, and Culture, as customers won´t reach their goals without their people.W</p>",
+      "lang": "en",
+      "thumbnail": true
+    },
+    {
+      "slug": "global-ai-conference-2023-munich",
+      "id": "UOGvY-SXjoM",
+      "title": "Global AI Conference 2023 Munich",
+      "publishedAt": "2023-12-13T08:30:42.000Z",
+      "summary": "The Global AI Conference is an event that brings together AI fans from all over the world. It's put together by the Global AI Community. You can jump into the worldwide livestream, check out a local conference in…",
+      "html": "<p>The Global AI Conference is an event that brings together AI fans from all over the world. It's put together by the Global AI Community. You can jump into the worldwide livestream, check out a local conference in person, or chat and connect with experts on our Discord Channel. It's a great opportunity to dive deep into the world of AI, so don't miss out!<br>We welcome AI developers, students, professional and everyone else passionate about AI to join our event! (Global AI Conference)</p><p>This Session will be part of this years Global AI Conference.</p><p>- Beyond Integration: Mastering AI Harmony with Semantic Kernel (Max Melcher)<br>- Workshop: Interaction with OpenAI (Ralf Richter)<br>- Ingite News 2023 (Thomas Pentenrieder )<br>- Dev experience with CoPilot (Richard Zimmermann)</p>",
+      "lang": "en",
+      "thumbnail": true
+    },
+    {
+      "slug": "azure-open-ai-iot-und-mehr-mit-ralf-richter-mvp",
+      "id": "9LuZyLhjISs",
+      "title": "Azure, Open AI, IOT und mehr mit Ralf Richter (MVP)",
+      "publishedAt": "2023-05-11T04:17:35.000Z",
+      "summary": "Turn your videos into live streams with Restream https://restre.am/ANIm In der heutigen Episode dürfen wir Ralf Richter bei uns begrüßen. Er ist Microsoft MVP im Bereich Azure. Wir sprechen, selbstverständlich, über…",
+      "html": "<p>Turn your videos into live streams with Restream <a href=\"https://restre.am/ANIm\" rel=\"noopener noreferrer\">https://restre.am/ANIm</a></p><p>In der heutigen Episode dürfen wir Ralf Richter bei uns begrüßen. Er ist Microsoft MVP im Bereich Azure.<br>Wir sprechen, selbstverständlich, über Azure, Open AI, IoT, sowie Community mit ihm.</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "azure-developer-community-day-2022-a-video-recap",
+      "id": "KgdAM7RR7hk",
+      "title": "Azure Developer Community Day 2022 - a video recap",
+      "publishedAt": "2023-03-22T12:59:56.000Z",
+      "summary": "A huge shoutout to our amazing speakers, sponsors, and participants who made the Azure Developer Community Day 2022 in Munich such a huge success! 🎉 It was an amazing experience to have people on site and via…",
+      "html": "<p>A huge shoutout to our amazing speakers, sponsors, and participants who made the Azure Developer Community Day 2022 in Munich such a huge success! 🎉 It was an amazing experience to have people on site and via Microsoft Teams for this hybrid event. Thank you for sharing your expertise, connecting with fellow developers, and making this event so special. Check out the video recap to relive some of the best moments. #azdevcom #azdevmuc #AzureDevelopment #MicrosoftAzure 🚀👨‍💻👩‍💻</p>",
+      "lang": "en",
+      "thumbnail": true
+    },
+    {
+      "slug": "azure-developer-community-day-2022-collaboration-nocode",
+      "id": "620XbB1KErg",
+      "title": "Azure Developer Community Day 2022 - Collaboration & NoCode",
+      "publishedAt": "2022-12-13T22:54:56.000Z",
+      "summary": "Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community! Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform…",
+      "html": "<p>Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community!</p><p>Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform oder Cloud Native arbeiten, aber auch allen, die damit starten wollen. Der Azure Developer Community Day schließt die Lücke zwischen IT Pro Veranstaltungen und Training Workshops und schafft einen Community-basierten Austausch zwischen Entwickler:innen und ihren täglichen Themen. Als eine Platform für Entwickler:innen konzentrieren wir uns auf den Austausch und eine gute Erfahrungs-, Zugangs- und Diversitätsbasis zu stellen.</p><p>Das Motto in diesem Jahr ist: Sustainability um diese Strömungen zu stärken, aber auch um Impulse und Ideen zu teilen. Der Azure Developer Community Day ist ein Community Event, das für alle kostenlos durchgeführt wird.</p><p>Zusammen mit anderen Communities und verschiedenen Meetup-Gruppen sowie mit der Unterstützung unserer Sponsoren wird das Event in diesem Jahr als ein Hybrid Event stattfinden. Der Azure Developer Community Day 2021 war ein toller Erfolg als Hybrid event mit mehr als 450 Teilnehmern und diese Geschichte wird fortgeschrieben!</p><p>#azdevcom</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "azure-developer-community-2022-new-york",
+      "id": "uXmhYiJAM-8",
+      "title": "Azure Developer Community 2022 - New York",
+      "publishedAt": "2022-12-13T17:14:02.000Z",
+      "summary": "Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community! Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform…",
+      "html": "<p>Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community!</p><p>Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform oder Cloud Native arbeiten, aber auch allen, die damit starten wollen. Der Azure Developer Community Day schließt die Lücke zwischen IT Pro Veranstaltungen und Training Workshops und schafft einen Community-basierten Austausch zwischen Entwickler:innen und ihren täglichen Themen. Als eine Platform für Entwickler:innen konzentrieren wir uns auf den Austausch und eine gute Erfahrungs-, Zugangs- und Diversitätsbasis zu stellen.</p><p>Das Motto in diesem Jahr ist: Sustainability um diese Strömungen zu stärken, aber auch um Impulse und Ideen zu teilen. Der Azure Developer Community Day ist ein Community Event, das für alle kostenlos durchgeführt wird.</p><p>Zusammen mit anderen Communities und verschiedenen Meetup-Gruppen sowie mit der Unterstützung unserer Sponsoren wird das Event in diesem Jahr als ein Hybrid Event stattfinden. Der Azure Developer Community Day 2021 war ein toller Erfolg als Hybrid event mit mehr als 450 Teilnehmern und diese Geschichte wird fortgeschrieben!</p><p>#azdevcom</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "azure-developer-community-day-2022-open-track",
+      "id": "17YSmAEbI5I",
+      "title": "Azure Developer Community Day 2022 - Open Track",
+      "publishedAt": "2022-12-13T16:46:49.000Z",
+      "summary": "Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community! Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform…",
+      "html": "<p>Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community!</p><p>Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform oder Cloud Native arbeiten, aber auch allen, die damit starten wollen. Der Azure Developer Community Day schließt die Lücke zwischen IT Pro Veranstaltungen und Training Workshops und schafft einen Community-basierten Austausch zwischen Entwickler:innen und ihren täglichen Themen. Als eine Platform für Entwickler:innen konzentrieren wir uns auf den Austausch und eine gute Erfahrungs-, Zugangs- und Diversitätsbasis zu stellen.</p><p>Das Motto in diesem Jahr ist: Sustainability um diese Strömungen zu stärken, aber auch um Impulse und Ideen zu teilen. Der Azure Developer Community Day ist ein Community Event, das für alle kostenlos durchgeführt wird.</p><p>Zusammen mit anderen Communities und verschiedenen Meetup-Gruppen sowie mit der Unterstützung unserer Sponsoren wird das Event in diesem Jahr als ein Hybrid Event stattfinden. Der Azure Developer Community Day 2021 war ein toller Erfolg als Hybrid event mit mehr als 450 Teilnehmern und diese Geschichte wird fortgeschrieben!</p><p>#azdevcom</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "azure-developer-community-day-2022-cloudnative-serverless",
+      "id": "tTmKO6imeos",
+      "title": "Azure Developer Community Day 2022 - Cloudnative & Serverless",
+      "publishedAt": "2022-12-13T10:08:33.000Z",
+      "summary": "Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community! Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform…",
+      "html": "<p>Am 13.12.2022 zündet der Azure Developer Community Day wieder ein Feuerwerk für die Entwickler:innen Community!</p><p>Der #azdevcom ist allen Entwickler:innen gewidmet, insbesondere denen, die mit Azure, Power Plattform oder Cloud Native arbeiten, aber auch allen, die damit starten wollen. Der Azure Developer Community Day schließt die Lücke zwischen IT Pro Veranstaltungen und Training Workshops und schafft einen Community-basierten Austausch zwischen Entwickler:innen und ihren täglichen Themen. Als eine Platform für Entwickler:innen konzentrieren wir uns auf den Austausch und eine gute Erfahrungs-, Zugangs- und Diversitätsbasis zu stellen.</p><p>Das Motto in diesem Jahr ist: Sustainability um diese Strömungen zu stärken, aber auch um Impulse und Ideen zu teilen. Der Azure Developer Community Day ist ein Community Event, das für alle kostenlos durchgeführt wird.</p><p>Zusammen mit anderen Communities und verschiedenen Meetup-Gruppen sowie mit der Unterstützung unserer Sponsoren wird das Event in diesem Jahr als ein Hybrid Event stattfinden. Der Azure Developer Community Day 2021 war ein toller Erfolg als Hybrid event mit mehr als 450 Teilnehmern und diese Geschichte wird fortgeschrieben!</p><p>#azdevcom</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "global-azure-munich-2022",
+      "id": "lImbGRB8Mpk",
+      "title": "Global Azure Munich 2022",
+      "publishedAt": "2022-05-07T19:30:48.000Z",
+      "summary": "Das diesjährige Global Azure Event findet endlich wieder vor Ort in München sowie im Live-Stream statt. Wir freuen uns, dass wir endlich wieder direkt bei Microsoft Veranstaltungen durchführen können! Die Agenda…",
+      "html": "<p>Das diesjährige Global Azure Event findet endlich wieder vor Ort in München sowie im Live-Stream statt. Wir freuen uns, dass wir endlich wieder direkt bei Microsoft Veranstaltungen durchführen können!</p><p>Die Agenda findet ihr hier: <a href=\"https://globalazuremuc.z1.web.core.windows.net/\" rel=\"noopener noreferrer\">https://globalazuremuc.z1.web.core.windows.net/</a></p><p>Viel Spass!</p>",
+      "lang": "de",
+      "thumbnail": true
+    },
+    {
+      "slug": "azdevcom-2021-bicep-vs-terraform-infrastructure-as-code-on-azure",
+      "id": "f7ctzXoJyjY",
+      "title": "AzDevCom 2021 -  Bicep vs. Terraform: Infrastructure as Code on Azure",
+      "publishedAt": "2021-12-14T22:42:59.000Z",
+      "summary": "Hinweis: Diese Session wurde im Dezember 2021 aufgezeichnet. Bicep und Terraform haben sich seitdem deutlich weiterentwickelt, die Gegenüberstellung gibt den Stand von 2021 wieder. Philip Welz mit seiner Session:…",
+      "html": "<p>Hinweis: Diese Session wurde im Dezember 2021 aufgezeichnet. Bicep und Terraform haben sich seitdem deutlich weiterentwickelt, die Gegenüberstellung gibt den Stand von 2021 wieder.</p><p>Philip Welz mit seiner Session:<br>Whether you want to get started with Infrastructure as Code on Azure or using it already today, in this session Philip will talk about Bicep and Terraform as well as the battle between them.</p><p>Is there even a battle or is it just marketing? Do I have to decide? What is the best choice for my use case? If you have ever asked yourself one of those questions or even are just curious about one of those tools, this talk is for you.</p><p>In short: There is no battle. Both tools have different scopes. Philip will talk about the pros and cons, and what the tools themselves focus on. Join his talk to learn more!</p>",
+      "lang": "en",
+      "thumbnail": true
+    },
+    {
+      "slug": "azdevcom-2021-transitioning-ops-to-the-cloud-adding-dev-skills-to-the-mix",
+      "id": "g_bFzFf8UBc",
+      "title": "AzDevCom 2021 - Transitioning Ops to the Cloud, adding Dev skills to the mix",
+      "publishedAt": "2021-12-14T16:15:38.000Z",
+      "summary": "Esther Barthel mit Ihrer Session: This session offers tips and tricks to add core Developer skills to your skillset, so you can transition from (on-premises) Operations to a Cloud DevOps role. This session will zoom…",
+      "html": "<p>Esther Barthel mit Ihrer Session:<br>This session offers tips and tricks to add core Developer skills to your skillset, so you can transition from (on-premises) Operations to a Cloud DevOps role. This session will zoom in on some basic knowledge and terminology that will make it easier to understand the shift in work and competences for DevOps engineers.</p><p>Keep in mind that this session is not a technical deep dive that helps you pick the right tool for the job at hand, but it focuses on some basic knowledge of DevOps processes that will help you to plan the next steps in your career and pick those DevOps competences that will put the fun back into your work.</p>",
+      "lang": "en",
+      "thumbnail": true
+    },
+    {
+      "slug": "azdevcom-2021-green-coding-sorry-what-s-that",
+      "id": "Xkhx1z-On4c",
+      "title": "AzDevCom 2021 - Green Coding - Sorry, what's that?",
+      "publishedAt": "2021-12-14T15:57:03.000Z",
+      "summary": "Torsten Stiller mit seiner Session: Green Coding. We all have heard that abstract term. But what does it actually mean? Big organizations and enterprises have high ambitions. They are creating plans to be carbon…",
+      "html": "<p>Torsten Stiller mit seiner Session:<br>Green Coding. We all have heard that abstract term. But what does it actually mean?<br>Big organizations and enterprises have high ambitions. They are creating plans to be carbon negative as soon they can afford it.<br>And they are adhering to that plan, transforming the whole industry, mostly by modernizing production processes and electric power generation.<br>And that is good! But that is only one part of the whole story. If we really want to make an impact we have to change ourselves, rethink our habits and embrace sustainability.<br>Still too abstract? Well, in my session I want to elaborate on that. I will explain how we can take over responsiveness individually, as software developers in our daily work.</p>",
+      "lang": "en",
+      "thumbnail": true
+    },
+    {
+      "slug": "azdevcom-2021-closing-note-mit-uli-homann-ms-cvp",
+      "id": "harS580XUZQ",
+      "title": "AzDevCom 2021 - Closing Note mit Uli Homann (MS CVP)",
+      "publishedAt": "2021-12-12T23:27:52.000Z",
+      "summary": "Uli Homann über Nachhaltigkeit in der Cosing Note",
+      "html": "<p>Uli Homann über Nachhaltigkeit in der Cosing Note</p>",
+      "lang": "de",
+      "thumbnail": true
+    }
+  ]
+}
