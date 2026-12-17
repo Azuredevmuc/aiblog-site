@@ -1,6 +1,10 @@
-# AI in Wirkung
+# somewhat[else]
 
-Öffentlicher Quellcode des Fachblogs von Ralf Richter zu AI-Strategie, Change, Azure, Foundry und DevOps.
+Öffentlicher Quellcode des Blogs von Ralf Richter zu AI-Strategie, Change, Azure, Foundry und DevOps. Tagline: „A slightly different perspective.“
+
+## Design
+
+Das Design folgt dem Style Guide „Warm Editorial Minimalism“: semantische Token in `src/styles/tokens.css` (Hell, Dunkel, System), selbst gehostete Schriften in `src/assets/fonts/` (Lizenzen dort), keine externen Requests. `npm run contrast` prüft die WCAG-AA-Kontraste der Token. Eine Testseite mit allen Markdown-Elementen entsteht nur mit `KITCHEN_SINK=true npm run build` und wird nie veröffentlicht.
 
 ## Lokal entwickeln
 

@@ -1,17 +1,37 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { visibleArticles, href, absolute, date } from '../../lib/site';
+import { visibleArticles, href, absolute, date, readingMinutes, readingLabel, topicSlug, site } from '../../lib/site';
 export async function getStaticPaths() { return (await visibleArticles()).map(article => ({ params: { id: article.id }, props: { article } })); }
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
 const d = article.data;
 const url = absolute(`artikel/${article.id}/`);
-const schema = { '@context':'https://schema.org', '@type':'BlogPosting', headline:d.title, description:d.description, datePublished:d.publishedAt.toISOString(), ...(d.updatedAt ? {dateModified:d.updatedAt.toISOString()} : {}), inLanguage:'de', author:{'@type':'Person',name:d.author,url:absolute('ueber/')}, mainEntityOfPage:url, url, keywords:d.topics.join(', '), abstract:d.takeaway };
+const minutes = readingMinutes(article.body);
+const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
+const german = d.lang === 'de';
+const schema = { '@context':'https://schema.org', '@type':'BlogPosting', headline:d.title, description:d.description, datePublished:d.publishedAt.toISOString(), ...(d.updatedAt ? {dateModified:d.updatedAt.toISOString()} : {}), inLanguage:d.lang, author:{'@type':'Person',name:d.author,url:absolute('ueber/')}, publisher:{'@type':'Person',name:d.author}, isPartOf:{'@type':'Blog',name:site.title,url:absolute()}, mainEntityOfPage:url, url, keywords:d.topics.join(', '), abstract:d.takeaway, timeRequired:`PT${minutes}M` };
 ---
-<Base title={d.title} description={d.description} article>
+<Base title={d.title} description={d.description} article locale={german ? 'de_DE' : 'en_GB'}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
-  <header class="article-header wrap"><a class="back-link" href={href('artikel/')}>Alle Artikel</a><div class="article-tags">{d.topics.map(topic => <span class="category">{topic}</span>)}</div>{d.status === 'draft' && <p class="draft-notice">Redaktioneller Musterentwurf · nicht freigegeben · keine Veröffentlichung</p>}<h1>{d.title}</h1><p class="article-description">{d.description}</p><div class="byline"><span class="avatar" aria-hidden="true">RR</span><div><a rel="author" href={href('ueber/')}>{d.author}</a><p><time datetime={d.publishedAt.toISOString()}>{date(d.publishedAt)}</time>{d.updatedAt && <> · Aktualisiert: <time datetime={d.updatedAt.toISOString()}>{date(d.updatedAt)}</time></>}</p></div><a class="markdown-link" href={href(`artikel/${article.id}.md`)}>Als Markdown</a></div></header>
-  <div class="article-layout wrap"><article class="prose"><aside class="takeaway" aria-label="Das nimmst du mit"><p class="eyebrow">Das nimmst du mit</p><p>{d.takeaway}</p><span>Für {d.audience}</span></aside><Content /></article><aside class="toc" aria-label="In diesem Beitrag"><p class="eyebrow">In diesem Beitrag</p><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol><p class="toc-note">Gedanken nachvollziehen.<br />Quellen weiterdenken.</p></aside></div>
-  <section class="article-end wrap"><p>Strategie, Veränderung und technische Umsetzung zusammen betrachten.</p><a class="text-link" href={href('themen/')}>Weitere Perspektiven entdecken</a></section>
+  <header class="article-header" lang={d.lang}>
+    <a class="back-link" href={href('artikel/')}>← All articles</a>
+    <div class="labels">{d.topics.map(topic => <a class="label" href={href(`themen/#${topicSlug(topic)}`)}>{topic.toLowerCase()}</a>)}</div>
+    {d.status === 'draft' && <p class="draft-notice">Draft · not approved · not published</p>}
+    <h1>{d.title}</h1>
+    <p class="article-description">{d.description}</p>
+    <div class="byline">
+      <a rel="author" href={href('ueber/')}>{d.author}</a>
+      <p class="meta" style="margin:0"><time datetime={d.publishedAt.toISOString()}>{date(d.publishedAt, d.lang)}</time>{d.updatedAt && <span>{german ? 'Aktualisiert' : 'Updated'} <time datetime={d.updatedAt.toISOString()}>{date(d.updatedAt, d.lang)}</time></span>}<span>{readingLabel(minutes, d.lang)}</span></p>
+      <a class="meta" href={href(`artikel/${article.id}.md`)}>View as Markdown</a>
+    </div>
+  </header>
+  <div class="article-layout">
+    {toc.length > 1 && <details class="toc" aria-label="On this page"><summary>On this page</summary><ol>{toc.map(h => <li style={h.depth === 3 ? 'padding-left:1rem' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+    <article class="prose" lang={d.lang}>
+      <aside class="takeaway" aria-label="Takeaway"><p class="eyebrow">[takeaway]</p><p>{d.takeaway}</p><span class="meta for">Audience: {d.audience}</span></aside>
+      <Content />
+    </article>
+  </div>
+  <section class="article-end" aria-label="Signature"><p class="signature"><span>[</span>e<span>]</span></p><p>Written by one curious mind.</p><a href={href('artikel/')}>More articles</a></section>
 </Base>

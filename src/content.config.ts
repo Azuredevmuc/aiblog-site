@@ -13,6 +13,7 @@ const articles = defineCollection({
     publishedAt: z.coerce.date(), updatedAt: z.coerce.date().optional(),
     topics: z.array(z.string()).min(1), audience: z.string(), takeaway: z.string(),
     status: z.enum(['draft', 'published']),
+    lang: z.enum(['de', 'en']).default('de'),
   }),
 });
 export const collections = { articles };

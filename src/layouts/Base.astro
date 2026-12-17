@@ -1,48 +1,73 @@
 ---
 import '../styles/global.css';
+import Wordmark from '../components/Wordmark.astro';
+import interUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url';
+import newsreaderUrl from '../assets/fonts/newsreader-latin-wght-normal.woff2?url';
 import { site, href, absolute, isDraftPreview } from '../lib/site';
-interface Props { title?: string; description?: string; article?: boolean; }
-const { title, description = site.description, article = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.title}` : `${site.title} – Ralf Richter`;
+interface Props { title?: string; description?: string; article?: boolean; locale?: string; noindex?: boolean; }
+const { title, description = site.description, article = false, locale = 'en_GB', noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.title}` : `${site.title} – ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, import.meta.env.SITE).href;
 const path = Astro.url.pathname;
-const nav = [{path: 'artikel/',label:'Artikel'}, {path:'themen/',label:'Themen'}, {path:'ueber/',label:'Über Ralf'}];
+const nav = [{ path: 'artikel/', label: 'Articles' }, { path: 'themen/', label: 'Topics' }, { path: 'ueber/', label: 'About' }];
 ---
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content={description} />
   <meta name="author" content={site.author} />
-  {isDraftPreview && <meta name="robots" content="noindex, nofollow" />}
+  {(isDraftPreview || noindex) && <meta name="robots" content="noindex, nofollow" />}
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b1a25" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#17241f" media="(prefers-color-scheme: dark)" />
+  <script is:inline>
+    // Gewähltes Farbschema vor dem ersten Zeichnen setzen, damit die Seite nicht im falschen Thema aufblitzt.
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
   <link rel="alternate" type="application/rss+xml" title={site.title} href={absolute('feed.xml')} />
   <meta property="og:type" content={article ? 'article' : 'website'} />
+  <meta property="og:site_name" content={site.title} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale" content={locale} />
   <title>{pageTitle}</title>
 </head>
 <body>
-  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-  {isDraftPreview && <aside class="preview-banner">Private Vorschau · Alle als Entwurf markierten Beiträge sind ungeprüft und nicht veröffentlicht.</aside>}
+  <a class="skip-link" href="#content">Skip to content</a>
+  {isDraftPreview && <aside class="preview-banner">Private preview · Everything marked as a draft is unreviewed and unpublished.</aside>}
   <header class="site-bar">
     <div class="site-header wrap">
-    <a class="brand" href={href()} aria-label="AI in Wirkung – Startseite"><span class="brand-mark" aria-hidden="true">ai<span>.</span></span><span class="brand-text">AI in Wirkung<span>Ralf Richter</span></span></a>
-    <nav aria-label="Hauptnavigation">{nav.map(item => <a href={href(item.path)} aria-current={path.startsWith(href(item.path)) ? 'page' : undefined}>{item.label}</a>)}</nav>
-    <a class="header-feed" href={href('feed.xml')}>RSS abonnieren <span aria-hidden="true">＋</span></a>
-  </div>
+      <Wordmark />
+      <nav aria-label="Main">{nav.map(item => <a href={href(item.path)} aria-current={path.startsWith(href(item.path)) ? 'page' : undefined}>{item.label}</a>)}</nav>
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="Colour theme" hidden>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-choice="system" aria-pressed="true">Auto</button>
+        </div>
+      </div>
+    </div>
   </header>
-  <main id="inhalt"><slot /></main>
+  <main id="content"><slot /></main>
   <footer class="site-footer">
-    <div class="wrap footer-top"><div><a class="footer-brand" href={href()}>AI in Wirkung<span>.</span></a><p>Von der ersten Frage bis zur laufenden Lösung.</p></div><div class="footer-links"><a href={href('ueber/')}>Über Ralf</a><a href={href('themen/')}>Themen</a><a href={href('feed.xml')}>RSS-Feed</a></div></div>
-    <div class="wrap footer-bottom"><span>© 2026 Ralf Richter</span><span>Strategie. Veränderung. Technologie.</span></div>
+    <div class="wrap footer-top">
+      <div><Wordmark class="footer-mark" /><p>{site.tagline}</p></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href={href('artikel/')}>Articles</a><a href={href('themen/')}>Topics</a><a href={href('ueber/')}>About</a><a href={href('feed.xml')}>RSS feed</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 {site.author}</span><span>[e] written by one curious mind</span></div>
   </footer>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <script>
+    import '../scripts/enhance.js';
+  </script>
 </body>
 </html>

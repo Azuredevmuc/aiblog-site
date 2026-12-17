@@ -1,6 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { absolute } from '../../lib/site';
-const schema = { '@context':'https://schema.org','@type':'Person',name:'Ralf Richter',url:absolute('ueber/'),knowsAbout:['AI-Strategie','Organisatorischer Change','Microsoft Azure','Microsoft Foundry','DevOps'] };
+import { absolute, site } from '../../lib/site';
+const schema = { '@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:site.author,url:absolute('ueber/'),knowsAbout:['Artificial intelligence','Organizational change','Microsoft Azure','Microsoft Foundry','DevOps','Software architecture']} };
 ---
-<Base title="Über Ralf Richter"><script type="application/ld+json" set:html={JSON.stringify(schema)} /><section class="profile-hero wrap"><div><p class="eyebrow">Über Ralf Richter</p><h1>Von der Strategie<br /><em>bis zur Werkbank.</em></h1><p class="hero-deck">Ich verbinde die Perspektiven, die Unternehmen für wirksame AI brauchen.</p></div><div class="profile-monogram" aria-hidden="true"><span>RR</span><p>Breite verstehen.<br />In die Tiefe gehen.</p></div></section><section class="profile-body wrap"><div class="prose"><h2 id="perspektive">Meine Perspektive</h2><p>Ich unterstütze Unternehmen vom Mittelstand bis zum Enterprise bei der Einführung von AI – vom Gespräch mit dem C-Level über die Zusammenarbeit mit Teams bis zur technischen Umsetzung.</p><p>Ich verstehe mich als Multi-T-shaped Generalist. Meine Stärke liegt in der Verbindung: Strategie und Entscheidungsfähigkeit, nachhaltiger Change und messbare Wirkung, Azure als Plattform, Foundry und DevOps.</p><h2 id="plattform">Worum es hier geht</h2><p>Dieser Blog soll Zusammenhänge verständlich machen und etwas Konkretes zum Mitnehmen bieten. Eine hilfreiche Frage, eine fundierte Entscheidung oder einen Schritt, der sich praktisch ausprobieren lässt.</p><p>Die Themen reichen von AI-Einführung und veränderter Arbeit bis zu Container Apps, Storage, Datenspeichern und dem Betrieb von Anwendungen.</p><h2 id="community">Austausch gehört dazu</h2><p>Als Microsoft MVP bin ich auch als Speaker und Organisator aktiv und habe einen Podcast. Dieser Blog ergänzt diese Arbeit und bietet Raum, Gedanken zu vertiefen und neue Fragen aufzugreifen.</p><div class="profile-pending"><h3>Podcast & Vorträge</h3><p>Die Verweise auf Podcast, Vorträge und weitere Profile werden hier ergänzt.</p></div></div><aside class="profile-sidebar"><p class="eyebrow">Meine Themen</p><ul><li>AI in Unternehmen</li><li>Strategie & Entscheidungen</li><li>Change & messbare Wirkung</li><li>Azure & Foundry</li><li>DevOps</li></ul></aside></section></Base>
+<Base title="About" description="About Ralf Richter and this publication.">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
+  <header class="page-intro wrap"><p class="eyebrow">[e] about</p><h1>One author, one perspective.</h1><p>somewhat[else] is an independent personal publication about technology, Azure, artificial intelligence, software architecture and ideas.</p></header>
+  <div class="wrap about-grid">
+    <div class="prose">
+      <h2>My perspective</h2>
+      <p>I am Ralf Richter. I support organisations, from mid-sized companies to large enterprises, in adopting AI, from conversations at C-level through collaboration with teams to technical implementation.</p>
+      <p>I see myself as a multi-T-shaped generalist. My strength lies in connecting things: strategy and decision-making, lasting change and measurable impact, Azure as a platform, Foundry and DevOps.</p>
+      <h2>What this is about</h2>
+      <p>This publication should make connections understandable and offer something concrete to take away: a helpful question, a well-founded decision or a step you can try yourself.</p>
+      <p>The topics range from AI adoption and changing work to container apps, storage, data stores and running applications.</p>
+      <h2>Exchange is part of it</h2>
+      <p>As a Microsoft MVP I am also active as a speaker and organiser, and I host a podcast. This site complements that work and gives room to deepen ideas and pick up new questions.</p>
+      <p class="note">Links to the podcast, talks and further profiles will be added here.</p>
+      <p>Articles may be written in German or English. The language is marked on each article.</p>
+    </div>
+    <aside aria-label="Topics"><p class="eyebrow">[topics]</p><ul class="sidebar-list"><li>AI in organisations</li><li>Strategy and decisions</li><li>Change and measurable impact</li><li>Azure and Foundry</li><li>DevOps</li></ul></aside>
+  </div>
+</Base>
