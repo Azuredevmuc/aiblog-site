@@ -31,8 +31,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       PREVIEW_DRAFTS: 'false'
-      PUBLIC_SITE_URL: https://azuredevmuc.github.io
-      PUBLIC_BASE_PATH: /aiblog-site
       BEFORE_SHA: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

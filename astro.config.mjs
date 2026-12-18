@@ -2,10 +2,11 @@ import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { mediaBasePlugin } from './src/lib/media.mjs';
 import { designPlugin } from './src/lib/markdown-design.mjs';
-const base=process.env.PUBLIC_BASE_PATH || '/aiblog-site';
+import { readSiteConfig } from './src/lib/site-config.mjs';
+const { site, base } = readSiteConfig();
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://azuredevmuc.github.io',
+  site,
   base,
   output: 'static',
   devToolbar: { enabled: false },

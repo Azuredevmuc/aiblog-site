@@ -25,7 +25,7 @@ test('published output is useful as a source, draft-free and reproducible',{time
  await mkdir(scratchRoot,{recursive:true});
  const sandbox=await mkdtemp(path.join(scratchRoot,'build-'));
  try{
-  for(const item of ['src','public','astro.config.mjs','tsconfig.json','package.json']) await cp(path.join(root,item),path.join(sandbox,item),{recursive:true});
+  for(const item of ['src','public','astro.config.mjs','site.config.json','tsconfig.json','package.json']) await cp(path.join(root,item),path.join(sandbox,item),{recursive:true});
   await symlink(path.join(root,'node_modules'),path.join(sandbox,'node_modules'),process.platform==='win32'?'junction':'dir');
   await mkdir(path.join(sandbox,'public/media'),{recursive:true});
   const podcastSnapshot=(await import('../src/lib/podcast-feed.mjs')).mergeSnapshot(null,(await import('../src/lib/podcast-feed.mjs')).parseFeed(await readFile(path.join(root,'tests/fixtures/podcast-feed.xml'),'utf8')),'2026-12-17T00:00:00.000Z');

@@ -17,7 +17,7 @@ Node.js 26.14.0 oder eine kompatible aktuelle Version der 26er-LTS-Linie verwend
 
 Artikel liegen als Markdown unter src/content/articles/. Dieses Repository enthält ausschließlich zur öffentlichen Ablage freigegebene Inhalte. Neue Artikel durchlaufen vor der Übernahme ein redaktionelles Review. Korrekturvorschläge sind willkommen.
 
-Die Website ist statisches HTML mit strukturierten Metadaten, RSS, Sitemap und Markdown-Ausgaben. Ein leerer Artikelbestand ist ein gültiger Startzustand.
+Die Website ist statisches HTML mit strukturierten Metadaten, RSS, Sitemap und Markdown-Ausgaben. Adresse und Unterpfad stehen ausschließlich in `site.config.json` (`siteUrl`, `basePath`); `PUBLIC_SITE_URL` und `PUBLIC_BASE_PATH` überschreiben sie nur für Tests und private Vorschauen. Ein leerer Artikelbestand ist ein gültiger Startzustand.
 
 ## Veröffentlichung
 
