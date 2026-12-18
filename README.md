@@ -44,3 +44,9 @@ Optional: `description` (Absätze, Klartext), `organizer` (`name`, `url`), `link
 Angaben, die auf der Quellseite fehlen, bleiben leer. Es wird nichts ergänzt, was nicht belegt ist.
 
 Ob ein Termin „kommend“ oder „Archiv“ ist, entscheidet das Datum beim Build. Nach einem Termin wandert er also mit dem nächsten Release ins Archiv.
+
+## Teilbilder (Open Graph)
+
+Jede Seite hat `og:image` und `twitter:card=summary_large_image` (1200 × 630, Verhältnis 1,91:1 für LinkedIn und X). Die Bilder entstehen beim Build ohne Netzwerkzugriff (`src/lib/share-image.mjs`: satori setzt den Text als Pfade, sharp erzeugt das PNG) und liegen unter `/share/…`:
+`default.png` (Startseite und alle Seiten ohne eigenes Bild), `artikel/<id>.png`, `podcast/<slug>.png`, `videos/<slug>.png`, `termine/<slug>.png`.
+Die Schriften dafür stehen als statische TTF in `src/assets/share-fonts/` (siehe dortige README). Instagram-Formate (1080 × 1350) kommen separat.
