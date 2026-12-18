@@ -18,8 +18,6 @@ jobs:
     env:
       SOURCE_SHA: ${{ inputs.revision }}
       PREVIEW_DRAFTS: 'false'
-      PUBLIC_SITE_URL: https://azuredevmuc.github.io
-      PUBLIC_BASE_PATH: /aiblog-site
     steps:
       - name: Validate full revision
         run: '[[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]'

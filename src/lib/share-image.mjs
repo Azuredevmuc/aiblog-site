@@ -61,7 +61,7 @@ export async function renderShareImage(card) {
     ]),
     h('div', { flexDirection: 'column' }, [
       ...(card.meta ?? []).map(line => text({ fontFamily: 'Inter', fontSize: 28, lineHeight: 1.4, color: COLOR.soft }, line)),
-      text({ fontFamily: 'Plex', fontSize: 22, color: COLOR.soft, marginTop: 22 }, card.footer ?? 'azuredevmuc.github.io/aiblog-site'),
+      text({ fontFamily: 'Plex', fontSize: 22, color: COLOR.soft, marginTop: 22 }, card.footer ?? ''),
     ]),
   ]);
   const children = [left];

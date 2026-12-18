@@ -35,8 +35,6 @@ jobs:
       APPROVED_SHA: ${{ inputs.revision }}
       APPROVED_DIGEST: ${{ inputs.digest }}
       PREVIEW_DRAFTS: 'false'
-      PUBLIC_SITE_URL: https://azuredevmuc.github.io
-      PUBLIC_BASE_PATH: /aiblog-site
     steps:
       - name: Validate revision and digest
         run: '[[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ && "$APPROVED_DIGEST" =~ ^[a-f0-9]{64}$ ]]'

@@ -30,5 +30,7 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async ({ params }) => {
   const card = cards.get(params.card as string);
   if (!card) return new Response('Not found', { status: 404 });
-  return new Response(new Uint8Array(await renderShareImage(card)), { headers: { 'Content-Type': 'image/png' } });
+  // Fußzeile aus der konfigurierten Adresse (site.config.json), z. B. „somewhatelse.de“.
+  const footer = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  return new Response(new Uint8Array(await renderShareImage({ ...card, footer })), { headers: { 'Content-Type': 'image/png' } });
 };
