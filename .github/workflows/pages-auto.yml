@@ -1,6 +1,6 @@
 name: Publish approved articles automatically
 run-name: Automatic publication of ${{ github.sha }}
-# Löst nur aus, wenn ein Push auf main ausschließlich freigegebene Artikel- und Medienpfade ändert.
+# Löst nur aus, wenn ein Push auf main ausschließlich freigegebene Artikel-, Medien- und Termin-Pfade ändert.
 # Die Autorenfreigabe der genauen Fassung liegt vorgelagert im Newsroom; dieser Ablauf schreibt keinen Inhalt.
 # Notaus: Variable ENABLE_AUTO_PUBLISH auf etwas anderes als true setzen.
 on:
@@ -9,6 +9,7 @@ on:
     paths:
       - 'src/content/articles/**'
       - 'public/media/**'
+      - 'src/data/events.json'
 permissions:
   contents: read
 env:
@@ -46,7 +47,7 @@ jobs:
           files="$(git diff --name-only "$BEFORE_SHA" HEAD)"
           [[ -n "$files" ]] || { echo "::error::Keine Änderung."; exit 1; }
           while IFS= read -r file; do
-            [[ "$file" =~ ^src/content/articles/[a-z0-9]+(-[a-z0-9]+)*\.md$ || "$file" =~ ^public/media/[a-z0-9-]+\.(png|webp)$ ]] || { echo "::error::Pfad nicht freigegeben: ${file}"; exit 1; }
+            [[ "$file" =~ ^src/content/articles/[a-z0-9]+(-[a-z0-9]+)*\.md$ || "$file" =~ ^public/media/[a-z0-9-]+\.(png|webp)$ || "$file" == "src/data/events.json" ]] || { echo "::error::Pfad nicht freigegeben: ${file}"; exit 1; }
           done <<< "$files"
           echo "Geprüfte Dateien:"; echo "$files"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
