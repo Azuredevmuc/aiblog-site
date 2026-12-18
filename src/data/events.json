@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "events": [
     {
       "slug": "collabdays-bremen-2027",
@@ -91,6 +91,37 @@
           "speakers": [
             "Johannes Schröder"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "cloudland-2027-das-cloud-native-festival",
+      "title": "CloudLand 2027 – das Cloud Native Festival",
+      "role": "organizer",
+      "start": "2027-05-31",
+      "end": "2027-06-02",
+      "language": "de",
+      "location": {
+        "name": "Heide Park Soltau",
+        "city": "Soltau"
+      },
+      "summary": "Cloud-Native-Festival mit klassischen Vorträgen und interaktiven Formaten zu Softwareentwicklung, Architektur, hybriden und souveränen Clouds sowie KI und maschinellem Lernen.",
+      "url": "https://www.cloudland.org/de/home/",
+      "registration": {
+        "url": "https://meine.doag.org/events/cloudland/shop/",
+        "label": "Tickets & Hotel",
+        "required": true
+      },
+      "organizer": {
+        "name": "DOAG"
+      },
+      "description": [
+        "Die Veranstaltung bringt Interessierte, Anwender, Unternehmen und Communities aus dem deutschsprachigen Raum zusammen. Neben regulären Sessions sind verschiedene alternative und interaktive Formate vorgesehen."
+      ],
+      "links": [
+        {
+          "label": "Call for Speakers",
+          "url": "https://sessionize.com/cloudland-2027"
         }
       ]
     }
