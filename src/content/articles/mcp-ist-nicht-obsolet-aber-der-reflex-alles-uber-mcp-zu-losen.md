@@ -2,7 +2,7 @@
 author: "Ralf Richter"
 title: "Ist MCP obsolete? Nein – aber der universelle Einsatz ist es"
 description: "MCP bleibt ein sinnvoller Anschlussstandard für Tools und Datenquellen. Überholt wirkt vielmehr die Vorstellung, jede KI-Anbindung müsse über dieselbe Kommunikations- und Laufzeitschicht erfolgen. Direkte APIs, Browserzugriffe, isolierte Codeausführung und MCP lösen unterschiedliche Probleme."
-takeaway: "Prüfe für jede benötigte Fähigkeit getrennt, ob eine direkte API, ein Browserzugriff, Code in einer kontrollierten Sandbox oder ein standardisierter MCP-Anschluss den einfachsten zuverlässigen Weg bietet."
+takeaway: "Prüfe für jede benötigte Fähigkeit, welcher Weg am besten passt: direkter API-Aufruf, Browserzugriff, Code in einer kontrollierten Sandbox oder ein standardisierter MCP-Anschluss. Entscheide nach Einfachheit und Zuverlässigkeit – und setze MCP dort ein, wo seine Standardisierung echten Integrationsaufwand spart."
 audience: "Alle"
 topics: ["Praxis","Architektur"]
 publishedAt: "2026-12-19"
@@ -10,6 +10,12 @@ status: "published"
 ---
 
 ![Links überfüllter Kontext, rechts ein Agent, der über eine MCP-CLI gezielt ein passendes Tool auswählt.](/media/mcp-ist-nicht-obsolet-aber-der-reflex-alles-uber-mcp-zu-losen-6ee1dab5c8c82f227950.png)
+
+## Das Model Context Protokoll (MCP)
+
+Das Model Context Protocol (MCP) ist ein einheitlicher Standard, mit dem KI-Modelle direkt und sicher auf externe Datenquellen und Tools zugreifen können – quasi wie ein USB-C-Anschluss für Künstliche Intelligenz.
+
+Vor dem MCP war eine KI oft in ihrem eigenen Chat-Fenster „eingesperrt“. Wollte man, dass sie E-Mails liest, Kalender prüft oder auf Firmendaten zugreift, musste für jede App und jedes KI-Modell eine eigene, komplizierte Schnittstelle programmiert werden.
 
 ## Die Provokation trifft den falschen Gegner
 
@@ -43,6 +49,7 @@ Die bessere Leitfrage lautet deshalb nicht: MCP oder kein MCP? Für jede Fähigk
 Sie gehen ähnliche aber doch unterschiedliche Wege um sich dem Problem zu nähern.
 
 ## Anthropic 
+
 Anthropic setzt bei der Tool-Nutzung an: Statt alle MCP-Tool-Schemas und Zwischenergebnisse in den Modellkontext zu laden, kann der Agent passende Tools bei Bedarf suchen und mehrere Aufrufe in Code orchestrieren. Der Code verarbeitet Daten und gibt dem Modell nur die relevanten Ergebnisse zurück. So soll weniger Kontext verbraucht und weniger Arbeitsschritte einzeln durchs Modell geführt werden.
 
 
@@ -50,20 +57,47 @@ Anthropic setzt bei der Tool-Nutzung an: Statt alle MCP-Tool-Schemas und Zwische
 ![Eine Darstellung des von Anthropic beschriebenen Weg für den Umgang mit MCP](/media/mcp-ist-nicht-obsolet-aber-der-reflex-alles-uber-mcp-zu-losen-4faf509f6a65391063f3.png)
 
 ## Microsoft
-Microsoft zeigt zwei ergänzende Wege: Mit MCP-CLI kann ein Agent Tools schrittweise entdecken, ein passendes Schema abrufen und den Aufruf ausführen, statt alle vollständigen Schemas vorzuladen. Mit Dynamic Sessions kann er generierten Code in einer isolierten Azure-Umgebung ausführen und nur das Ergebnis zurückgeben. MCP bleibt dabei die Verbindung zu den Tools beziehungsweise zur Sandbox.
+
+Microsoft zeigt zwei getrennte Wege, um Engpässe bei der Arbeit mit MCP-Tools und Agenten zu verringern. Mit der MCP-CLI kann ein Agent verfügbare Tools suchen, bei Bedarf das Schema eines passenden Tools abrufen und es dann aufrufen. So muss er nicht von Anfang an alle vollständigen Tool-Schemas im Kontext haben. Welche Schritte der Agent tatsächlich nutzt, hängt von seiner Konfiguration ab.
+MCP-CLI verringert vor allem den Tool-Schema-Ballast im Modellkontext.
+
+Dynamic Sessions adressieren den Ausführungsaufwand: Der Agent sendet generierten Code über den plattformverwalteten MCP-Endpunkt an eine isolierte Azure-Sitzung. Dort läuft der Code; zurück kommt das Ergebnis. Die CLI und Dynamic Sessions sind dabei keine automatisch integrierte Gesamtlösung: Die CLI hilft bei der gezielten Tool-Nutzung, während Dynamic Sessions eine Sandbox samt MCP-Kommunikationsweg für Codeausführung bereitstellen. 
+Dynamic Sessions verringern vor allem den Aufwand, generierten Code und umfangreiche Verarbeitung durch den Modellkontext laufen zu lassen.
 
 
 
-![Eine Darstellung, wie Microsoft das Thema MCP betrachtet](/media/mcp-ist-nicht-obsolet-aber-der-reflex-alles-uber-mcp-zu-losen-f0ecd05ad03aa4af5053.png)
+![Eine Darstellung, wie Microsoft das Thema MCP betrachtet \(Azure Dynamic Sessions\)](/media/mcp-ist-nicht-obsolet-aber-der-reflex-alles-uber-mcp-zu-losen-f0ecd05ad03aa4af5053.png)
+
+Einer der beiden Wege, die Microsoft für diese Herausforderung anbietet.
+
+## Gegenüberstellung der Ansätze
+
+Der wichtigste Punkt beim Vergleich: Anthropic bündelt Tool-Suche und Code-Orchestrierung in Claude; Microsofts Beispiele sind zwei eigenständige Werkzeuge – eine CLI für die Tool-Auswahl und Azure Dynamic Sessions für isolierte Code-Ausführung. Sie lösen also nicht genau dasselbe Problem.
+
+| Ansatz | Welchen Engpass adressiert er? | Vorteile | Nachteile und passender Einsatz |
+|---|---|---|---|
+| **Anthropic: Tool Search** | Zu viele Tool-Schemas im Modellkontext | Claude lädt Werkzeuge bei Bedarf nach. Anthropic empfiehlt den Ansatz vor allem bei größeren Tool-Bibliotheken; die Suche fügt allerdings einen zusätzlichen Schritt hinzu. | Bei wenigen oder ständig genutzten Tools kann der Suchschritt unnötig sein. Passend, wenn viele Tools verfügbar sind, aber pro Aufgabe nur einige relevant sind.  |
+| **Anthropic: Programmatic Tool Calling** | Viele aufeinanderfolgende Tool-Aufrufe und große Zwischenergebnisse im Modellkontext | Claude orchestriert Aufrufe mit Code und kann Daten filtern oder zusammenfassen, bevor sie ins Modell zurückgehen. | Braucht Code-Ausführung und zusätzliche Konfiguration. Für einen einfachen einzelnen Tool-Aufruf oft zu aufwendig; passend für mehrstufige Abläufe, große Datenmengen und parallele Aufrufe.  |
+| **Microsoft: MCP-CLI** | Tool-Auswahl aus vielen MCP-Funktionen | Der Agent kann Tools auflisten oder durchsuchen, ein einzelnes Schema ansehen und dann den Aufruf ausführen. Die CLI ersetzt das MCP-Protokoll nicht. | Der Agent muss die CLI-Schritte selbst sinnvoll einsetzen; es ist keine Sandbox für generierten Code. Passend, wenn ein Agent Zugriff auf viele MCP-Tools hat, aber je Aufgabe nur wenige braucht.  |
+| **Microsoft: Azure Dynamic Sessions** | Ausführung generierten Codes und Verarbeitung von Daten außerhalb des Modellkontexts | Python oder Shell laufen in isolierten Sitzungen; Azure stellt dafür einen MCP-Endpunkt bereit. | Löst nicht die Auswahl aus vielen Tool-Schemas. Es bringt Azure-Bereitstellung und Schlüsselverwaltung mit sich; der MCP-Schlüssel gilt für den ganzen Session Pool. Passend, wenn generierter Code sicher ausgeführt werden soll.  |
+
+Einordnung: Anthropic bietet in Claude eine integrierte Strategie: Suche reduziert den Schema-Ballast, Programmatic Tool Calling reduziert Modell-Roundtrips und Zwischenergebnisse.
+Microsofts MCP-CLI ähnelt dem Suchteil; Dynamic Sessions adressieren die Code-Ausführung und Sandbox. Die beiden Microsoft-Ansätze können in einer Architektur kombiniert werden, sind aber nicht automatisch miteinander verdrahtet.
+
+## Faustregel
+
+Viele Tools, wenige pro Aufgabe → Tool Search oder MCP-CLI. Viele Verarbeitungsschritte oder große Zwischenergebnisse → Programmatic Tool Calling. Generierter Code muss isoliert laufen → Dynamic Sessions. Für kleine, direkte Abläufe kann ein normaler einzelner Tool-Aufruf die einfachste Lösung sein.
 
 ## Ausblick
-Wie Du selbst eine Azure Dynamic Session einmal testen kannst erkläre ich in einem Folge Artikel Schritt für Schritt. Sie sind auf jeden Fall einen Blick wert.
-Wichtig: 
+
+Wie Du selbst eine Azure Dynamic Session einmal testen kannst erkläre ich in einem Folge Artikel Schritt für Schritt. Azure Dynamic Sessions sind auf jeden Fall einen Blick wert.
 Der plattformverwaltete MCP-Server für Dynamic Sessions ist derzeit als Preview dokumentiert. API-Versionen und Einstellungen können sich ändern. Folge bei Abweichungen dem aktuellen Microsoft Learn Tutorial: [Use MCP with dynamic sessions (Python)](https://learn.microsoft.com/en-us/azure/container-apps/sessions-tutorial-python-mcp).
 
 
 
-![Eine Darstellung wie mcp-cli aussehen könnte](/media/mcp-ist-nicht-obsolet-aber-der-reflex-alles-uber-mcp-zu-losen-912d3b9f816789dfb9f7.png)
+![Der zweite von Microsoft vorgestellte weg, wie mcp-cli aussehen könnte](/media/mcp-ist-nicht-obsolet-aber-der-reflex-alles-uber-mcp-zu-losen-912d3b9f816789dfb9f7.png)
+
+Der zweite von Microsoft vorgestellte weg, wie mcp-cli aussehen könnte
 
 ## Quellen zur Einordnung
 
